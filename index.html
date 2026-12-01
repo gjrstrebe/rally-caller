@@ -205,45 +205,6 @@
         </div>
     </div>
 
-    <!-- DYNAMIC ALLIANCE TAG CONFIGURATION BAR -->
-    <div class="mb-3 bg-slate-900/90 border border-slate-800 p-3 rounded-2xl flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2 text-xs font-bold text-amber-400 uppercase tracking-wide">
-            <i class="fa-solid fa-radio text-sm"></i>
-            <span id="ui-callsigns-label">Team Callsigns & Alliance Suffixes:</span>
-        </div>
-        
-        <div class="flex flex-wrap items-center gap-3">
-            <!-- Team 1 -->
-            <div class="flex items-center gap-1.5 bg-slate-950 px-2.5 py-1 rounded-xl border border-slate-800">
-                <span id="ui-team-1-hdr" class="text-[11px] font-bold text-slate-300">Team 1</span>
-                <div id="tag-input-container-1"></div>
-            </div>
-
-            <!-- Team 2 -->
-            <div class="flex items-center gap-1.5 bg-slate-950 px-2.5 py-1 rounded-xl border border-slate-800">
-                <span id="ui-team-2-hdr" class="text-[11px] font-bold text-slate-300">Team 2</span>
-                <div id="tag-input-container-2"></div>
-            </div>
-
-            <!-- Team 3 -->
-            <div class="flex items-center gap-1.5 bg-slate-950 px-2.5 py-1 rounded-xl border border-slate-800">
-                <span id="ui-team-3-hdr" class="text-[11px] font-bold text-slate-300">Team 3</span>
-                <div id="tag-input-container-3"></div>
-            </div>
-
-            <!-- Lock / Unlock Toggle Button -->
-            <button id="lock-btn" onclick="window.toggleLock()" class="text-[11px] font-semibold text-amber-400 px-2.5 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 border border-amber-500/30 transition flex items-center gap-1.5">
-                <i id="lock-icon" class="fa-solid fa-lock text-xs"></i>
-                <span id="lock-label">Edit Labels</span>
-            </button>
-
-            <!-- Reset Button -->
-            <button onclick="window.resetDefaultTags()" class="text-[11px] font-semibold text-slate-400 hover:text-slate-200 px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 transition flex items-center gap-1">
-                <i class="fa-solid fa-rotate-left"></i> <span id="ui-reset-btn">Reset</span>
-            </button>
-        </div>
-    </div>
-
     <!-- INSTANT COMMAND DECK (DIRECT EMERGENCY DISPATCH) -->
     <div class="mb-3 bg-gradient-to-r from-slate-900 via-emerald-950/30 to-slate-900 border border-emerald-500/30 p-3 rounded-2xl flex flex-col gap-2">
         <div class="flex items-center justify-between">
@@ -257,40 +218,136 @@
         </div>
         
         <div id="command-deck-drawer" class="transition-all duration-300 overflow-hidden max-h-0 opacity-0 hidden">
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-                <!-- Team 1 Controls -->
-                <div id="command-group-1" class="flex flex-col gap-1.5">
-                    <button id="instant-btn-1" onclick="window.handleInstantCallout('team1', 'CALL')" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-display font-bold text-xs uppercase border border-emerald-400 shadow transition active:scale-95 flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-bullhorn text-sm"></i>
-                        <span id="instant-label-1">CALL TEAM 1 NOW</span>
-                    </button>
-                    <button id="cancel-btn-1" onclick="window.handleInstantCallout('team1', 'CANCEL')" class="py-1.5 px-3 rounded-lg bg-red-950/80 hover:bg-red-900/90 text-red-300 font-display font-bold text-[11px] uppercase border border-red-700/50 transition active:scale-95 flex items-center justify-center gap-1.5">
-                        <i class="fa-solid fa-ban text-xs"></i>
-                        <span id="cancel-label-1">CANCEL TEAM 1</span>
-                    </button>
+            <div class="flex flex-col gap-3 pt-2">
+                <!-- 3 TEAMS x (1/2/3 RALLY CALL + MIRRORING 1/2/3 CANCEL) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <!-- Team 1 Controls -->
+                    <div id="command-group-1" class="bg-slate-950/75 border border-slate-800 rounded-xl p-2.5 flex flex-col gap-2">
+                        <div class="text-[11px] font-display font-extrabold uppercase tracking-wider text-slate-300 flex items-center justify-between">
+                            <span>TEAM 1 RALLIES</span>
+                            <span class="text-[10px] font-mono text-slate-500">1 / 2 / 3</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-1.5">
+                            <button id="instant-btn-1-1" onclick="window.handleInstantCallout('team1', 'CALL', 1)" title="Call Team 1: 1 Rally" class="py-2 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-display font-extrabold text-xs border border-emerald-400 shadow transition active:scale-95 flex items-center justify-center gap-1">
+                                <i class="fa-solid fa-user text-[11px]"></i>
+                                <span>1</span>
+                            </button>
+                            <button id="instant-btn-1-2" onclick="window.handleInstantCallout('team1', 'CALL', 2)" title="Call Team 1: 2 Rallies" class="py-2 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-display font-extrabold text-xs border border-emerald-400 shadow transition active:scale-95 flex items-center justify-center gap-1">
+                                <span class="inline-flex items-center -space-x-1"><i class="fa-solid fa-user text-[10px]"></i><i class="fa-solid fa-user text-[10px]"></i></span>
+                                <span>2</span>
+                            </button>
+                            <button id="instant-btn-1-3" onclick="window.handleInstantCallout('team1', 'CALL', 3)" title="Call Team 1: 3 Rallies" class="py-2 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-display font-extrabold text-xs border border-emerald-400 shadow transition active:scale-95 flex items-center justify-center gap-1">
+                                <span class="inline-flex items-center -space-x-1"><i class="fa-solid fa-user text-[10px]"></i><i class="fa-solid fa-user text-[10px]"></i><i class="fa-solid fa-user text-[10px]"></i></span>
+                                <span>3</span>
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-3 gap-1.5">
+                            <button id="cancel-btn-1-1" onclick="window.handleInstantCallout('team1', 'CANCEL', 1)" title="Cancel Team 1: 1 Rally" class="py-1.5 px-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-300 font-display font-bold text-[11px] border border-amber-500/40 transition active:scale-95 flex items-center justify-center gap-1">
+                                <i class="fa-solid fa-ban text-[10px]"></i>
+                                <i class="fa-solid fa-user text-[9px]"></i>
+                                <span>1</span>
+                            </button>
+                            <button id="cancel-btn-1-2" onclick="window.handleInstantCallout('team1', 'CANCEL', 2)" title="Cancel Team 1: 2 Rallies" class="py-1.5 px-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-300 font-display font-bold text-[11px] border border-amber-500/40 transition active:scale-95 flex items-center justify-center gap-1">
+                                <i class="fa-solid fa-ban text-[10px]"></i>
+                                <span class="inline-flex items-center -space-x-1"><i class="fa-solid fa-user text-[9px]"></i><i class="fa-solid fa-user text-[9px]"></i></span>
+                                <span>2</span>
+                            </button>
+                            <button id="cancel-btn-1-3" onclick="window.handleInstantCallout('team1', 'CANCEL', 3)" title="Cancel Team 1: 3 Rallies" class="py-1.5 px-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-300 font-display font-bold text-[11px] border border-amber-500/40 transition active:scale-95 flex items-center justify-center gap-1">
+                                <i class="fa-solid fa-ban text-[10px]"></i>
+                                <span class="inline-flex items-center -space-x-1"><i class="fa-solid fa-user text-[9px]"></i><i class="fa-solid fa-user text-[9px]"></i><i class="fa-solid fa-user text-[9px]"></i></span>
+                                <span>3</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Team 2 Controls -->
+                    <div id="command-group-2" class="bg-slate-950/75 border border-slate-800 rounded-xl p-2.5 flex flex-col gap-2">
+                        <div class="text-[11px] font-display font-extrabold uppercase tracking-wider text-slate-300 flex items-center justify-between">
+                            <span>TEAM 2 RALLIES</span>
+                            <span class="text-[10px] font-mono text-slate-500">1 / 2 / 3</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-1.5">
+                            <button id="instant-btn-2-1" onclick="window.handleInstantCallout('team2', 'CALL', 1)" title="Call Team 2: 1 Rally" class="py-2 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-display font-extrabold text-xs border border-emerald-400 shadow transition active:scale-95 flex items-center justify-center gap-1">
+                                <i class="fa-solid fa-user text-[11px]"></i>
+                                <span>1</span>
+                            </button>
+                            <button id="instant-btn-2-2" onclick="window.handleInstantCallout('team2', 'CALL', 2)" title="Call Team 2: 2 Rallies" class="py-2 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-display font-extrabold text-xs border border-emerald-400 shadow transition active:scale-95 flex items-center justify-center gap-1">
+                                <span class="inline-flex items-center -space-x-1"><i class="fa-solid fa-user text-[10px]"></i><i class="fa-solid fa-user text-[10px]"></i></span>
+                                <span>2</span>
+                            </button>
+                            <button id="instant-btn-2-3" onclick="window.handleInstantCallout('team2', 'CALL', 3)" title="Call Team 2: 3 Rallies" class="py-2 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-display font-extrabold text-xs border border-emerald-400 shadow transition active:scale-95 flex items-center justify-center gap-1">
+                                <span class="inline-flex items-center -space-x-1"><i class="fa-solid fa-user text-[10px]"></i><i class="fa-solid fa-user text-[10px]"></i><i class="fa-solid fa-user text-[10px]"></i></span>
+                                <span>3</span>
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-3 gap-1.5">
+                            <button id="cancel-btn-2-1" onclick="window.handleInstantCallout('team2', 'CANCEL', 1)" title="Cancel Team 2: 1 Rally" class="py-1.5 px-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-300 font-display font-bold text-[11px] border border-amber-500/40 transition active:scale-95 flex items-center justify-center gap-1">
+                                <i class="fa-solid fa-ban text-[10px]"></i>
+                                <i class="fa-solid fa-user text-[9px]"></i>
+                                <span>1</span>
+                            </button>
+                            <button id="cancel-btn-2-2" onclick="window.handleInstantCallout('team2', 'CANCEL', 2)" title="Cancel Team 2: 2 Rallies" class="py-1.5 px-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-300 font-display font-bold text-[11px] border border-amber-500/40 transition active:scale-95 flex items-center justify-center gap-1">
+                                <i class="fa-solid fa-ban text-[10px]"></i>
+                                <span class="inline-flex items-center -space-x-1"><i class="fa-solid fa-user text-[9px]"></i><i class="fa-solid fa-user text-[9px]"></i></span>
+                                <span>2</span>
+                            </button>
+                            <button id="cancel-btn-2-3" onclick="window.handleInstantCallout('team2', 'CANCEL', 3)" title="Cancel Team 2: 3 Rallies" class="py-1.5 px-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-300 font-display font-bold text-[11px] border border-amber-500/40 transition active:scale-95 flex items-center justify-center gap-1">
+                                <i class="fa-solid fa-ban text-[10px]"></i>
+                                <span class="inline-flex items-center -space-x-1"><i class="fa-solid fa-user text-[9px]"></i><i class="fa-solid fa-user text-[9px]"></i><i class="fa-solid fa-user text-[9px]"></i></span>
+                                <span>3</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Team 3 Controls -->
+                    <div id="command-group-3" class="bg-slate-950/75 border border-slate-800 rounded-xl p-2.5 flex flex-col gap-2">
+                        <div class="text-[11px] font-display font-extrabold uppercase tracking-wider text-slate-300 flex items-center justify-between">
+                            <span>TEAM 3 RALLIES</span>
+                            <span class="text-[10px] font-mono text-slate-500">1 / 2 / 3</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-1.5">
+                            <button id="instant-btn-3-1" onclick="window.handleInstantCallout('team3', 'CALL', 1)" title="Call Team 3: 1 Rally" class="py-2 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-display font-extrabold text-xs border border-emerald-400 shadow transition active:scale-95 flex items-center justify-center gap-1">
+                                <i class="fa-solid fa-user text-[11px]"></i>
+                                <span>1</span>
+                            </button>
+                            <button id="instant-btn-3-2" onclick="window.handleInstantCallout('team3', 'CALL', 2)" title="Call Team 3: 2 Rallies" class="py-2 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-display font-extrabold text-xs border border-emerald-400 shadow transition active:scale-95 flex items-center justify-center gap-1">
+                                <span class="inline-flex items-center -space-x-1"><i class="fa-solid fa-user text-[10px]"></i><i class="fa-solid fa-user text-[10px]"></i></span>
+                                <span>2</span>
+                            </button>
+                            <button id="instant-btn-3-3" onclick="window.handleInstantCallout('team3', 'CALL', 3)" title="Call Team 3: 3 Rallies" class="py-2 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-display font-extrabold text-xs border border-emerald-400 shadow transition active:scale-95 flex items-center justify-center gap-1">
+                                <span class="inline-flex items-center -space-x-1"><i class="fa-solid fa-user text-[10px]"></i><i class="fa-solid fa-user text-[10px]"></i><i class="fa-solid fa-user text-[10px]"></i></span>
+                                <span>3</span>
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-3 gap-1.5">
+                            <button id="cancel-btn-3-1" onclick="window.handleInstantCallout('team3', 'CANCEL', 1)" title="Cancel Team 3: 1 Rally" class="py-1.5 px-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-300 font-display font-bold text-[11px] border border-amber-500/40 transition active:scale-95 flex items-center justify-center gap-1">
+                                <i class="fa-solid fa-ban text-[10px]"></i>
+                                <i class="fa-solid fa-user text-[9px]"></i>
+                                <span>1</span>
+                            </button>
+                            <button id="cancel-btn-3-2" onclick="window.handleInstantCallout('team3', 'CANCEL', 2)" title="Cancel Team 3: 2 Rallies" class="py-1.5 px-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-300 font-display font-bold text-[11px] border border-amber-500/40 transition active:scale-95 flex items-center justify-center gap-1">
+                                <i class="fa-solid fa-ban text-[10px]"></i>
+                                <span class="inline-flex items-center -space-x-1"><i class="fa-solid fa-user text-[9px]"></i><i class="fa-solid fa-user text-[9px]"></i></span>
+                                <span>2</span>
+                            </button>
+                            <button id="cancel-btn-3-3" onclick="window.handleInstantCallout('team3', 'CANCEL', 3)" title="Cancel Team 3: 3 Rallies" class="py-1.5 px-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-300 font-display font-bold text-[11px] border border-amber-500/40 transition active:scale-95 flex items-center justify-center gap-1">
+                                <i class="fa-solid fa-ban text-[10px]"></i>
+                                <span class="inline-flex items-center -space-x-1"><i class="fa-solid fa-user text-[9px]"></i><i class="fa-solid fa-user text-[9px]"></i><i class="fa-solid fa-user text-[9px]"></i></span>
+                                <span>3</span>
+                            </button>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Team 2 Controls -->
-                <div id="command-group-2" class="flex flex-col gap-1.5">
-                    <button id="instant-btn-2" onclick="window.handleInstantCallout('team2', 'CALL')" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-display font-bold text-xs uppercase border border-emerald-400 shadow transition active:scale-95 flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-bullhorn text-sm"></i>
-                        <span id="instant-label-2">CALL TEAM 2 NOW</span>
+                <!-- SOLO CASTLE DISPATCH ROW (NOT SPEEDED vs SPEEDED IMMEDIATE RED HUD) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 border-t border-slate-800/80">
+                    <button id="solo-nospeed-btn" onclick="window.handleSoloCallout(false)" class="py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-500 text-slate-950 font-display font-extrabold text-xs uppercase tracking-wider border border-sky-300 shadow transition active:scale-95 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-person-running text-sm"></i>
+                        <span>SOLO CASTLE (NOT SPEEDED)</span>
                     </button>
-                    <button id="cancel-btn-2" onclick="window.handleInstantCallout('team2', 'CANCEL')" class="py-1.5 px-3 rounded-lg bg-red-950/80 hover:bg-red-900/90 text-red-300 font-display font-bold text-[11px] uppercase border border-red-700/50 transition active:scale-95 flex items-center justify-center gap-1.5">
-                        <i class="fa-solid fa-ban text-xs"></i>
-                        <span id="cancel-label-2">CANCEL TEAM 2</span>
-                    </button>
-                </div>
-
-                <!-- Team 3 Controls -->
-                <div id="command-group-3" class="flex flex-col gap-1.5">
-                    <button id="instant-btn-3" onclick="window.handleInstantCallout('team3', 'CALL')" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-display font-bold text-xs uppercase border border-emerald-400 shadow transition active:scale-95 flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-bullhorn text-sm"></i>
-                        <span id="instant-label-3">CALL TEAM 3 NOW</span>
-                    </button>
-                    <button id="cancel-btn-3" onclick="window.handleInstantCallout('team3', 'CANCEL')" class="py-1.5 px-3 rounded-lg bg-red-950/80 hover:bg-red-900/90 text-red-300 font-display font-bold text-[11px] uppercase border border-red-700/50 transition active:scale-95 flex items-center justify-center gap-1.5">
-                        <i class="fa-solid fa-ban text-xs"></i>
-                        <span id="cancel-label-3">CANCEL TEAM 3</span>
+                    <button id="solo-speeded-btn" onclick="window.handleSoloCallout(true)" class="py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-500 text-white font-display font-extrabold text-xs uppercase tracking-wider border-2 border-red-300 shadow-lg transition active:scale-95 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-bolt text-sm animate-pulse"></i>
+                        <span>SOLO SPEEDED (IMMEDIATE)</span>
                     </button>
                 </div>
             </div>
@@ -838,18 +895,12 @@
                 occupantLabel: "Castle Occupant:",
                 castleSwapBtn: "CASTLE SWAP",
                 notifyExpelBtn: "NOTIFY: EXPEL ALL",
-                callsignsLabel: "Team Callsigns & Alliance Suffixes:",
-                editLabels: "Edit Labels",
-                lockLabels: "Lock Labels",
-                resetBtn: "Reset",
                 commandDeckTitle: "Instant Command Deck (Direct Manual Dispatch)",
                 unlockCommands: "UNLOCK COMMANDS",
                 lockDeck: "LOCK DECK",
                 logRallyTitle: "Log Standalone Rally:",
                 logEnemyRally: "LOG ENEMY RALLY",
                 logCounterRally: (team) => `LOG ${team} RALLY`,
-                callTeamNow: (team) => `CALL ${team} NOW`,
-                cancelTeam: (team) => `CANCEL ${team}`,
                 rallyLoggedToast: "Rally Logged!",
                 undoBtn: "Undo",
                 radarFeedTitle: "Active Telemetry Radar & Standalone Rally Cards",
@@ -924,18 +975,12 @@
                 occupantLabel: "城堡占領者:",
                 castleSwapBtn: "城堡切換",
                 notifyExpelBtn: "通知：撤離所有部隊",
-                callsignsLabel: "小隊代號與盟徽註記:",
-                editLabels: "編輯標籤",
-                lockLabels: "鎖定標籤",
-                resetBtn: "重置",
                 commandDeckTitle: "手動集結指揮台 (即時派發)",
                 unlockCommands: "解鎖指揮台",
                 lockDeck: "鎖定指揮台",
                 logRallyTitle: "紀錄獨立集結:",
                 logEnemyRally: "紀錄敵軍集結",
                 logCounterRally: (team) => `紀錄 ${team} 集結`,
-                callTeamNow: (team) => `呼叫 ${team} 發起集結`,
-                cancelTeam: (team) => `取消 ${team}`,
                 rallyLoggedToast: "集結已紀錄！",
                 undoBtn: "復原",
                 radarFeedTitle: "即時動態雷達與集結卡片",
@@ -1010,18 +1055,12 @@
                 occupantLabel: "城堡占领者:",
                 castleSwapBtn: "城堡切换",
                 notifyExpelBtn: "通知：撤离所有部队",
-                callsignsLabel: "小队代号与盟徽标记:",
-                editLabels: "编辑标签",
-                lockLabels: "锁定标签",
-                resetBtn: "重置",
                 commandDeckTitle: "手动集结指挥台 (实时派发)",
                 unlockCommands: "解锁指挥台",
                 lockDeck: "锁定指挥台",
                 logRallyTitle: "记录独立集结:",
                 logEnemyRally: "记录敌军集结",
                 logCounterRally: (team) => `记录 ${team} 集结`,
-                callTeamNow: (team) => `呼叫 ${team} 发起集结`,
-                cancelTeam: (team) => `取消 ${team}`,
                 rallyLoggedToast: "集结已记录！",
                 undoBtn: "撤销",
                 radarFeedTitle: "实时动态雷达与集结卡片",
@@ -1096,18 +1135,12 @@
                 occupantLabel: "Okupator Zamka:",
                 castleSwapBtn: "ZAMJENA ZAMKA",
                 notifyExpelBtn: "OBAVIJEST: EVAKUIRAJ SVE",
-                callsignsLabel: "Oznake Timova i Saveza:",
-                editLabels: "Uredi Oznake",
-                lockLabels: "Zaključaj Oznake",
-                resetBtn: "Poništi",
                 commandDeckTitle: "Naredbena Ploča (Izravno Slanje)",
                 unlockCommands: "OTKLJUČAJ NAREDBE",
                 lockDeck: "ZAKLJUČAJ PLOČU",
                 logRallyTitle: "Zabilježi Okupljanje:",
                 logEnemyRally: "NEPRIJATELJSKO OKUPLJANJE",
                 logCounterRally: (team) => `ZABILJEŽI ${team}`,
-                callTeamNow: (team) => `POZOVI ${team} ODMAH`,
-                cancelTeam: (team) => `OTKAŽI ${team}`,
                 rallyLoggedToast: "Okupljanje zabilježeno!",
                 undoBtn: "Vrati",
                 radarFeedTitle: "Aktivni Radar i Kartice Okupljanja",
@@ -1182,18 +1215,12 @@
                 occupantLabel: "Ocupante del Castillo:",
                 castleSwapBtn: "CAMBIO DE CASTILLO",
                 notifyExpelBtn: "NOTIFICAR: EVACUAR TODO",
-                callsignsLabel: "Señales de Equipo y Sufijos de Alianza:",
-                editLabels: "Editar Etiquetas",
-                lockLabels: "Bloquear Etiquetas",
-                resetBtn: "Restablecer",
                 commandDeckTitle: "Panel de Control Instantáneo (Manual)",
                 unlockCommands: "DESBLOQUEAR MANDOS",
                 lockDeck: "BLOQUEAR PANEL",
                 logRallyTitle: "Registrar Rally:",
                 logEnemyRally: "REGISTRAR RALLY ENEMIGO",
                 logCounterRally: (team) => `REGISTRAR RALLY ${team}`,
-                callTeamNow: (team) => `LLAMAR ${team} AHORA`,
-                cancelTeam: (team) => `CANCELAR ${team}`,
                 rallyLoggedToast: "¡Rally Registrado!",
                 undoBtn: "Deshacer",
                 radarFeedTitle: "Radar de Telemetría Activo",
@@ -1268,18 +1295,12 @@
                 occupantLabel: "캐슬 점령팀:",
                 castleSwapBtn: "캐슬 교체",
                 notifyExpelBtn: "알림: 전 부대 철수",
-                callsignsLabel: "팀 콜사인 및 연맹 태그:",
-                editLabels: "라벨 수정",
-                lockLabels: "라벨 잠금",
-                resetBtn: "초기화",
                 commandDeckTitle: "수동 집결 지휘대 (수동 즉시 발령)",
                 unlockCommands: "지휘대 잠금해제",
                 lockDeck: "지휘대 잠금",
                 logRallyTitle: "단독 집결 기록:",
                 logEnemyRally: "적군 집결 기록",
                 logCounterRally: (team) => `${team} 집결 기록`,
-                callTeamNow: (team) => `${team} 집결 발령`,
-                cancelTeam: (team) => `${team} 취소`,
                 rallyLoggedToast: "집결이 기록되었습니다!",
                 undoBtn: "실행 취소",
                 radarFeedTitle: "실시간 레이더 및 집결 카드리스트",
@@ -1378,8 +1399,6 @@
             setTxt('ui-occupant-label', t.occupantLabel);
             setTxt('ui-btn-castle-swap', t.castleSwapBtn);
             setTxt('ui-btn-notify-expel', t.notifyExpelBtn);
-            setTxt('ui-callsigns-label', t.callsignsLabel);
-            setTxt('ui-reset-btn', t.resetBtn);
             setTxt('ui-command-deck-title', t.commandDeckTitle);
             setTxt('ui-log-standalone-title', t.logRallyTitle);
             setTxt('ui-rally-logged-toast', t.rallyLoggedToast);
@@ -1392,7 +1411,6 @@
             renderRosterList();
             renderCustomSlotInputs();
             renderCustomCards(Date.now());
-            renderTagInputs();
             renderActionCluster();
             renderCommandDeckLockState();
             updateDashboard();
@@ -1406,18 +1424,9 @@
         }
 
         // --- CONSOLIDATED COMMANDER PIN & SESSION STATE ---
-        const STORAGE_KEY = 'svs_castle_teams_neutral_v1';
         const COMMANDER_PIN = 'WOS4336TD';
 
-        const DEFAULT_CONFIG = {
-            team1: { codeName: "Team 1", allianceTag: "" },
-            team2: { codeName: "Team 2", allianceTag: "" },
-            team3: { codeName: "Team 3", allianceTag: "" }
-        };
-
-        let teamConfig = loadTeamConfig();
         let isCommanderUnlocked = sessionStorage.getItem('svs_commander_unlocked') === 'true';
-        let isLabelsEditing = false;
         let castleOccupant = 'ENEMY';
 
         let audioEnabled = true;
@@ -1428,6 +1437,8 @@
         let currentUser = null;
         let lastHandledInstantTime = 0;
         let lastPlayedCalloutTimestamp = 0;
+        let lastHandledSoloTime = 0;
+        let lastPlayedSoloTimestamp = 0;
         let lastHandledExpelTime = 0;
         let lastPlayedExpelTimestamp = 0;
         let lastHandledSwapTime = 0;
@@ -1502,10 +1513,6 @@
         function setCommanderSessionUnlocked(unlocked) {
             isCommanderUnlocked = unlocked;
             sessionStorage.setItem('svs_commander_unlocked', unlocked ? 'true' : 'false');
-            if (!unlocked) {
-                isLabelsEditing = false;
-                renderTagInputs();
-            }
             updateCommanderSessionUI();
         }
 
@@ -1662,9 +1669,9 @@
                         setDoc(sessionDocRef, {
                             roomSlug: activeRoomSlug || "MAIN",
                             castleOccupant: 'ENEMY',
-                            teamConfig: teamConfig,
                             expelAlert: { active: false, timestamp: 0 },
-                            instantCallout: { teamKey: '', timestamp: 0 }
+                            instantCallout: { teamKey: '', count: 1, timestamp: 0 },
+                            soloCallout: { speeded: false, timestamp: 0 }
                         }).catch(() => {});
                         return;
                     }
@@ -1677,14 +1684,7 @@
                         renderInstantCommandDeck();
                     }
 
-                    if (data.teamConfig) {
-                        teamConfig = data.teamConfig;
-                        saveTeamConfigLocal(teamConfig);
-                        renderTagInputs();
-                        renderActionCluster();
-                    }
-
-                    // Room-scoped Instant Callout
+                    // Room-scoped Instant Callout (1, 2, or 3 Rallies)
                     if (data.instantCallout && data.instantCallout.timestamp) {
                         const eventTime = data.instantCallout.timestamp;
                         const isSelfTrigger = (eventTime === lastPlayedCalloutTimestamp);
@@ -1695,10 +1695,28 @@
                             lastHandledInstantTime = eventTime;
                             const teamKey = data.instantCallout.teamKey;
                             const action = data.instantCallout.action || "CALL";
+                            const count = Number(data.instantCallout.count) || 1;
 
-                            triggerVisualFlashOverlay(teamKey, action);
+                            triggerVisualFlashOverlay(teamKey, action, count);
                             if (!isSelfTrigger) {
-                                playTeamAudioProfile(teamKey, action);
+                                playTeamAudioProfile(teamKey, action, count);
+                            }
+                        }
+                    }
+
+                    // Room-scoped Solo Callout (Not Speeded vs Speeded Immediate Red)
+                    if (data.soloCallout && data.soloCallout.timestamp) {
+                        const eventTime = data.soloCallout.timestamp;
+                        const isSelfTrigger = (eventTime === lastPlayedSoloTimestamp);
+                        const isNewEvent = (eventTime > lastHandledSoloTime);
+                        const isFresh = (Date.now() - eventTime < 10000);
+
+                        if (isNewEvent && isFresh) {
+                            lastHandledSoloTime = eventTime;
+                            const speeded = Boolean(data.soloCallout.speeded);
+                            triggerSoloVisualOverlay(speeded);
+                            if (!isSelfTrigger) {
+                                playSoloAudioProfile(speeded);
                             }
                         }
                     }
@@ -1806,7 +1824,7 @@
             }
         }
 
-        async function handleInstantCallout(teamKey, action = "CALL") {
+        async function handleInstantCallout(teamKey, action = "CALL", count = 1) {
             if (audioCtx && audioCtx.state === 'suspended') {
                 try { await audioCtx.resume(); } catch (e) {}
             }
@@ -1818,18 +1836,74 @@
             lastPlayedCalloutTimestamp = calloutTime;
             lastHandledInstantTime = calloutTime;
 
-            triggerVisualFlashOverlay(teamKey, action);
+            triggerVisualFlashOverlay(teamKey, action, count);
             triggerHeaderAlertPulse();
-            playTeamAudioProfile(teamKey, action);
+            playTeamAudioProfile(teamKey, action, count);
 
             if (currentUser) {
                 updateDoc(sessionDocRef, {
-                    instantCallout: { teamKey, action, timestamp: calloutTime }
+                    instantCallout: { teamKey, action, count, timestamp: calloutTime }
                 }).catch(() => {});
             }
         }
 
-        function triggerGlobalTickerAlert(teamKey, action = "CALL") {
+        async function handleSoloCallout(speeded = false) {
+            if (audioCtx && audioCtx.state === 'suspended') {
+                try { await audioCtx.resume(); } catch (e) {}
+            }
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+
+            const calloutTime = Date.now();
+            lastPlayedSoloTimestamp = calloutTime;
+            lastHandledSoloTime = calloutTime;
+
+            triggerSoloVisualOverlay(speeded);
+            triggerHeaderAlertPulse();
+            playSoloAudioProfile(speeded);
+
+            if (currentUser) {
+                updateDoc(sessionDocRef, {
+                    soloCallout: { speeded: Boolean(speeded), timestamp: calloutTime }
+                }).catch(() => {});
+            }
+        }
+
+        function triggerSoloVisualOverlay(speeded = false) {
+            triggerGlobalTickerAlert(null, speeded ? 'SOLO_SPEEDED' : 'SOLO_NORMAL');
+            const btnId = speeded ? 'solo-speeded-btn' : 'solo-nospeed-btn';
+            const btn = document.getElementById(btnId);
+            if (btn && btn.offsetParent !== null) {
+                btn.classList.remove('flash-trigger');
+                void btn.offsetWidth;
+                btn.classList.add('flash-trigger');
+                setTimeout(() => btn.classList.remove('flash-trigger'), 600);
+            }
+        }
+
+        function playSoloAudioProfile(speeded = false) {
+            if (!audioEnabled) return;
+            if (speeded) {
+                playBeep(1180, 0.16);
+                setTimeout(() => playBeep(1320, 0.22), 160);
+            } else {
+                playBeep(740, 0.2);
+            }
+
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const phrase = speeded
+                    ? "Urgent! Solo Castle immediately with speeds!"
+                    : "Solo Castle, no speed!";
+                const msg = new SpeechSynthesisUtterance(phrase);
+                msg.lang = currentLang === 'auto' ? (navigator.language || 'en-US') : currentLang;
+                msg.rate = 1.25;
+                window.speechSynthesis.speak(msg);
+            }
+        }
+
+        function triggerGlobalTickerAlert(teamKey, action = "CALL", count = 1) {
             const ticker = document.getElementById('global-alert-ticker');
             const textEl = document.getElementById('ticker-text');
             const iconEl = document.getElementById('ticker-icon');
@@ -1841,8 +1915,39 @@
             const roomPrefix = activeRoomSlug ? `[${activeRoomSlug}] ` : "";
             let notifyTitle = `${roomPrefix}SvS Dispatch`;
             let notifyBody = "";
+            const rallyWord = count === 1 ? "1 RALLY" : `${count} RALLIES`;
 
-            if (action === 'SWAP') {
+            if (action === 'SOLO_SPEEDED') {
+                textEl.innerText = `🚨 SOLO CASTLE IMMEDIATELY — SPEEDED! 🚨`;
+                ticker.className = "mb-3 px-4 py-2.5 rounded-xl bg-red-950 border-2 border-red-400 text-red-100 font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-2xl flex items-center justify-between flash-trigger animate-pulse";
+                iconEl.className = "fa-solid fa-bolt text-base text-red-300 animate-bounce";
+                notifyTitle = `${roomPrefix}🚨 SOLO SPEEDED NOW`;
+                notifyBody = "Solo Castle IMMEDIATELY with speeds!";
+                activePipAlert = {
+                    active: true,
+                    action: 'SOLO_SPEEDED',
+                    text: 'SOLO CASTLE NOW — SPEEDED!',
+                    subtext: 'IMMEDIATE SOLO STRIKE • USE SPEEDS',
+                    bgColor: '#7f1d1d',
+                    borderColor: '#f87171',
+                    textColor: '#ffffff'
+                };
+            } else if (action === 'SOLO_NORMAL') {
+                textEl.innerText = `⚔️ SOLO CASTLE (NOT SPEEDED)`;
+                ticker.className = "mb-3 px-4 py-2.5 rounded-xl bg-sky-950/95 border-2 border-sky-400 text-sky-100 font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-2xl flex items-center justify-between flash-trigger";
+                iconEl.className = "fa-solid fa-person-running text-base text-sky-300 animate-pulse";
+                notifyTitle = `${roomPrefix}⚔️ SOLO CASTLE`;
+                notifyBody = "Solo Castle (Not Speeded)";
+                activePipAlert = {
+                    active: true,
+                    action: 'SOLO_NORMAL',
+                    text: 'SOLO CASTLE (NO SPEED)',
+                    subtext: 'SEND SOLO MARCH • DO NOT SPEED',
+                    bgColor: '#0c4a6e',
+                    borderColor: '#38bdf8',
+                    textColor: '#e0f2fe'
+                };
+            } else if (action === 'SWAP') {
                 textEl.innerText = `🔄 BROADCAST: CASTLE SWAP IN PROGRESS!`;
                 ticker.className = "mb-3 px-4 py-2.5 rounded-xl bg-yellow-950/95 border-2 border-yellow-400 text-yellow-100 font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-2xl flex items-center justify-between flash-trigger";
                 iconEl.className = "fa-solid fa-rotate text-base text-yellow-400 animate-spin";
@@ -1874,32 +1979,32 @@
                 };
             } else if (action === 'CANCEL') {
                 const label = getTeamLabel(teamKey).toUpperCase();
-                textEl.innerText = `🚫 CANCEL: ${label}! ABORT MARCH!`;
-                ticker.className = "mb-3 px-4 py-2.5 rounded-xl bg-red-950/95 border-2 border-red-500 text-red-100 font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-2xl flex items-center justify-between flash-trigger";
-                iconEl.className = "fa-solid fa-ban text-base text-red-400 animate-pulse";
-                notifyTitle = `${roomPrefix}🚫 CANCEL ${label}`;
-                notifyBody = `Abort rally march immediately!`;
+                textEl.innerText = `🚫 CANCEL ${label}: ${rallyWord}! ABORT MARCH!`;
+                ticker.className = "mb-3 px-4 py-2.5 rounded-xl bg-slate-900 border-2 border-amber-400 text-amber-200 font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-2xl flex items-center justify-between flash-trigger";
+                iconEl.className = "fa-solid fa-ban text-base text-amber-400 animate-pulse";
+                notifyTitle = `${roomPrefix}🚫 CANCEL ${label} (${rallyWord})`;
+                notifyBody = `Cancel ${rallyWord} for ${label}!`;
                 activePipAlert = {
                     active: true,
                     action: 'CANCEL',
-                    text: `CANCEL: ${label}!`,
+                    text: `CANCEL ${label}: ${rallyWord}`,
                     subtext: 'ABORT RALLY MARCH NOW',
-                    bgColor: '#450a0a',
-                    borderColor: '#ef4444',
-                    textColor: '#fecaca'
+                    bgColor: '#1e1b18',
+                    borderColor: '#fbbf24',
+                    textColor: '#fde68a'
                 };
             } else {
                 const label = getTeamLabel(teamKey).toUpperCase();
-                textEl.innerText = `⚡ DISPATCH: ${label} - OPEN RALLY NOW!`;
+                textEl.innerText = `⚡ DISPATCH: ${label} — OPEN ${rallyWord} NOW!`;
                 ticker.className = "mb-3 px-4 py-2.5 rounded-xl bg-emerald-950/95 border-2 border-emerald-400 text-emerald-100 font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-2xl flex items-center justify-between flash-trigger";
                 iconEl.className = "fa-solid fa-bullhorn text-base text-emerald-400 animate-pulse";
-                notifyTitle = `${roomPrefix}⚡ OPEN RALLY: ${label}`;
-                notifyBody = `${label}, Open Rally Now!`;
+                notifyTitle = `${roomPrefix}⚡ ${label}: OPEN ${rallyWord}`;
+                notifyBody = `${label}, Open ${rallyWord} Now!`;
                 activePipAlert = {
                     active: true,
                     action: 'CALL',
-                    text: `${label} - OPEN RALLY!`,
-                    subtext: 'LAUNCH COUNTER RALLY NOW',
+                    text: `${label} — OPEN ${rallyWord}!`,
+                    subtext: `LAUNCH ${rallyWord} NOW`,
                     bgColor: '#022c22',
                     borderColor: '#34d399',
                     textColor: '#a7f3d0'
@@ -1917,11 +2022,11 @@
             }, 4500);
         }
 
-        function triggerVisualFlashOverlay(teamKey, action = "CALL") {
-            triggerGlobalTickerAlert(teamKey, action);
+        function triggerVisualFlashOverlay(teamKey, action = "CALL", count = 1) {
+            triggerGlobalTickerAlert(teamKey, action, count);
 
             const teamNum = teamKey === 'team1' ? 1 : teamKey === 'team2' ? 2 : 3;
-            const btnId = action === "CANCEL" ? `cancel-btn-${teamNum}` : `instant-btn-${teamNum}`;
+            const btnId = action === "CANCEL" ? `cancel-btn-${teamNum}-${count}` : `instant-btn-${teamNum}-${count}`;
             const btn = document.getElementById(btnId);
 
             if (btn && btn.offsetParent !== null) {
@@ -1984,7 +2089,7 @@
 
             if (activePipAlert.active) {
                 ctx.textAlign = 'center';
-                ctx.font = '800 34px "Chakra Petch", sans-serif';
+                ctx.font = '800 32px "Chakra Petch", sans-serif';
                 ctx.fillStyle = activePipAlert.textColor;
                 ctx.fillText(activePipAlert.text, w / 2, 132);
 
@@ -2251,13 +2356,13 @@
                 drawer.classList.remove('hidden');
                 setTimeout(() => {
                     drawer.classList.remove('max-h-0', 'opacity-0');
-                    drawer.classList.add('max-h-96', 'opacity-100');
+                    drawer.classList.add('max-h-[32rem]', 'opacity-100');
                 }, 10);
                 icon.className = 'fa-solid fa-lock-open text-xs text-emerald-400';
                 label.innerText = t.lockDeck;
                 btn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-emerald-500/30 transition flex items-center gap-1.5';
             } else {
-                drawer.classList.remove('max-h-96', 'opacity-100');
+                drawer.classList.remove('max-h-[32rem]', 'opacity-100');
                 drawer.classList.add('max-h-0', 'opacity-0');
                 setTimeout(() => {
                     drawer.classList.add('hidden');
@@ -2268,7 +2373,7 @@
             }
         }
 
-        function playTeamAudioProfile(teamKey, action = "CALL") {
+        function playTeamAudioProfile(teamKey, action = "CALL", count = 1) {
             if (!audioEnabled) return;
 
             if (action === "CANCEL") {
@@ -2279,7 +2384,7 @@
             }
 
             const teamNum = teamKey === 'team1' ? 1 : teamKey === 'team2' ? 2 : 3;
-            speakCallout(teamNum, action);
+            speakCallout(teamNum, action, count);
         }
 
         // Occupant Selector (Open to Watchers)
@@ -2421,21 +2526,16 @@
             }
         }
 
-        function speakCallout(teamNum, action = "CALL") {
+        function speakCallout(teamNum, action = "CALL", count = 1) {
             if (!audioEnabled || !('speechSynthesis' in window)) return;
             window.speechSynthesis.cancel();
 
-            const teamKey = `team${teamNum}`;
-            const config = teamConfig[teamKey];
-            const codeName = config?.codeName || `Team ${teamNum}`;
-            const tag = config?.allianceTag;
+            const codeName = `Team ${teamNum}`;
+            const rallyPhrase = count === 1 ? "1 Rally" : `${count} Rallies`;
 
-            let phrase = "";
-            if (action === "CANCEL") {
-                phrase = tag ? `Cancel ${codeName} ${tag}!` : `Cancel ${codeName}!`;
-            } else {
-                phrase = tag ? `${codeName} ${tag}, Open Rally Now!` : `${codeName}, Open Rally Now!`;
-            }
+            const phrase = action === "CANCEL"
+                ? `Cancel ${rallyPhrase} for ${codeName}!`
+                : `${codeName}, Open ${rallyPhrase} Now!`;
 
             const msg = new SpeechSynthesisUtterance(phrase);
             msg.lang = currentLang === 'auto' ? (navigator.language || 'en-US') : currentLang;
@@ -2500,34 +2600,6 @@
                 removeThreat(lastLoggedThreatId);
                 lastLoggedThreatId = null;
                 document.getElementById('undo-toast').classList.add('hidden');
-            }
-        }
-
-        function loadTeamConfig() {
-            try {
-                const saved = localStorage.getItem(STORAGE_KEY);
-                if (saved) {
-                    const parsed = JSON.parse(saved);
-                    return {
-                        team1: { codeName: "Team 1", allianceTag: (parsed.team1?.allianceTag || "").toUpperCase() },
-                        team2: { codeName: "Team 2", allianceTag: (parsed.team2?.allianceTag || "").toUpperCase() },
-                        team3: { codeName: "Team 3", allianceTag: (parsed.team3?.allianceTag || "").toUpperCase() }
-                    };
-                }
-            } catch (e) {}
-            return JSON.parse(JSON.stringify(DEFAULT_CONFIG));
-        }
-
-        function saveTeamConfigLocal(config) {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
-            } catch (e) {}
-        }
-
-        function saveTeamConfig() {
-            saveTeamConfigLocal(teamConfig);
-            if (currentUser) {
-                updateDoc(sessionDocRef, { teamConfig: teamConfig }).catch(() => {});
             }
         }
 
@@ -2600,94 +2672,11 @@
             if (typeof cb === 'function') cb();
         }
 
-        function toggleLock() {
-            if (!isLabelsEditing) {
-                requireCommanderPin("edit Team Labels", () => {
-                    isLabelsEditing = true;
-                    renderTagInputs();
-                    showAppToast("Team Labels Editable");
-                });
-            } else {
-                isLabelsEditing = false;
-                renderTagInputs();
-            }
-        }
-
-        function handleTagInput(teamKey, value) {
-            const cleanVal = value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
-            teamConfig[teamKey].allianceTag = cleanVal;
-            saveTeamConfig();
-            renderActionCluster();
-            updateDashboard();
-        }
-
-        function resetDefaultTags() {
-            requireCommanderPin("reset Team Labels", () => {
-                teamConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
-                saveTeamConfig();
-                renderTagInputs();
-                renderActionCluster();
-                updateDashboard();
-                showAppToast("Team labels reset to defaults");
-            });
-        }
-
-        function renderTagInputs() {
-            const lockIcon = document.getElementById('lock-icon');
-            const lockLabel = document.getElementById('lock-label');
-            const t = getActiveTranslation();
-            
-            if (!isLabelsEditing) {
-                lockIcon.className = 'fa-solid fa-lock text-xs text-amber-400';
-                lockLabel.innerText = t.editLabels;
-            } else {
-                lockIcon.className = 'fa-solid fa-lock-open text-xs text-emerald-400';
-                lockLabel.innerText = t.lockLabels;
-            }
-
-            [1, 2, 3].forEach(num => {
-                const teamKey = `team${num}`;
-                const container = document.getElementById(`tag-input-container-${num}`);
-                const tag = teamConfig[teamKey]?.allianceTag || "";
-
-                if (!container) return;
-
-                if (!isLabelsEditing) {
-                    container.innerHTML = tag 
-                        ? `<span class="bg-amber-500/20 text-amber-400 font-display font-bold text-xs px-2 py-0.5 rounded border border-amber-500/30">(${tag})</span>`
-                        : `<span class="text-slate-600 italic text-[11px]">(No Tag)</span>`;
-                } else {
-                    container.innerHTML = `
-                        <input type="text" maxlength="4" placeholder="TAG" value="${tag}"
-                            oninput="window.handleTagInput('${teamKey}', this.value)"
-                            class="w-14 bg-slate-900 border border-slate-700 text-amber-400 font-display font-extrabold text-xs text-center rounded px-1 py-0.5 focus:outline-none focus:border-amber-400 uppercase tracking-wider">
-                    `;
-                }
-
-                const instantBtnLabel = document.getElementById(`instant-label-${num}`);
-                const cancelBtnLabel = document.getElementById(`cancel-label-${num}`);
-                const codeName = teamConfig[teamKey]?.codeName || `Team ${num}`;
-                const teamDisplayName = tag ? `${codeName.toUpperCase()} (${tag})` : codeName.toUpperCase();
-
-                if (instantBtnLabel) instantBtnLabel.innerText = t.callTeamNow(teamDisplayName);
-                if (cancelBtnLabel) cancelBtnLabel.innerText = t.cancelTeam(teamDisplayName);
-            });
-        }
-
         function getTeamLabel(teamKey) {
             if (!teamKey) return "";
             const cleanKey = teamKey.toLowerCase().replace(/[^a-z0-9]/g, '');
-            const config = teamConfig[cleanKey];
-            if (!config) {
-                const numMatch = cleanKey.match(/\d+/);
-                return numMatch ? `Team ${numMatch[0]}` : teamKey.toUpperCase();
-            }
-            let codeName = config.codeName || `Team ${cleanKey.replace('team', '')}`;
-            if (/^team\s+/i.test(codeName)) {
-                codeName = codeName.replace(/^team\s+/i, 'Team ');
-            }
-            const tag = (config.allianceTag || "").trim();
-            return tag ? `${codeName} (${tag})` : codeName;
+            const numMatch = cleanKey.match(/\d+/);
+            return numMatch ? `Team ${numMatch[0]}` : teamKey.toUpperCase();
         }
 
         function playBeep(freq = 880, duration = 0.15) {
@@ -3618,10 +3607,8 @@
         window.toggleCommandDeckLock = toggleCommandDeckLock;
         window.triggerExpelAllAlert = triggerExpelAllAlert;
         window.triggerCastleSwapAlert = triggerCastleSwapAlert;
-        window.toggleLock = toggleLock;
-        window.resetDefaultTags = resetDefaultTags;
-        window.handleTagInput = handleTagInput;
         window.handleInstantCallout = handleInstantCallout;
+        window.handleSoloCallout = handleSoloCallout;
         window.spawnSingleRally = spawnSingleRally;
         window.undoLastLog = undoLastLog;
         window.removeThreat = removeThreat;
