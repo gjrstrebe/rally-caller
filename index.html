@@ -176,21 +176,13 @@
         <span id="ui-live-dispatch-tag" class="text-[10px] text-amber-400/70 font-mono tracking-widest hidden sm:inline">LIVE DISPATCH</span>
     </div>
 
-    <!-- CASTLE OCCUPANT BAR & COMMANDER-GATED SWAP / EXPEL BROADCAST -->
+    <!-- COMMANDER BROADCAST BAR (CASTLE SWAP & EXPEL ALL) -->
     <div class="mb-3 bg-gradient-to-r from-slate-900 via-amber-950/30 to-slate-900 border border-amber-500/30 p-3 rounded-2xl flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-3">
-            <span class="text-xs font-bold text-amber-400 uppercase tracking-wide flex items-center gap-1.5">
-                <i class="fa-solid fa-shield-cat"></i> <span id="ui-occupant-label">Castle Occupant:</span>
-            </span>
-            <div class="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800">
-                <button id="occupant-ENEMY" onclick="window.setCastleOccupant('ENEMY')" class="px-3 py-1 rounded-lg text-xs font-bold transition">ENEMY</button>
-                <button id="occupant-TEAM_1" onclick="window.setCastleOccupant('TEAM_1')" class="px-3 py-1 rounded-lg text-xs font-bold transition">TEAM 1</button>
-                <button id="occupant-TEAM_2" onclick="window.setCastleOccupant('TEAM_2')" class="px-3 py-1 rounded-lg text-xs font-bold transition">TEAM 2</button>
-                <button id="occupant-TEAM_3" onclick="window.setCastleOccupant('TEAM_3')" class="px-3 py-1 rounded-lg text-xs font-bold transition">TEAM 3</button>
-            </div>
-        </div>
+        <span class="text-xs font-bold text-amber-400 uppercase tracking-wide flex items-center gap-1.5">
+            <i class="fa-solid fa-tower-broadcast"></i> <span>Castle Emergency Broadcasts (Commander PIN)</span>
+        </span>
 
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
             <!-- CASTLE SWAP BROADCAST BUTTON (COMMANDER PIN REQUIRED) -->
             <button onclick="window.triggerCastleSwapAlert()" class="px-3.5 py-2 rounded-xl bg-yellow-500 hover:bg-yellow-400 text-slate-950 font-display font-extrabold text-xs uppercase tracking-wider border border-yellow-300 shadow-md active:scale-95 transition flex items-center gap-1.5" title="Commander PIN Required">
                 <i class="fa-solid fa-rotate text-sm"></i>
@@ -218,129 +210,60 @@
         </div>
         
         <div id="command-deck-drawer" class="transition-all duration-300 overflow-hidden max-h-0 opacity-0 hidden">
-            <div class="flex flex-col gap-3 pt-2">
-                <!-- 3 TEAMS x (1/2/3 RALLY CALL + MIRRORING 1/2/3 CANCEL) -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                    <!-- Team 1 Controls -->
-                    <div id="command-group-1" class="bg-slate-950/75 border border-slate-800 rounded-xl p-2.5 flex flex-col gap-2">
-                        <div class="text-[11px] font-display font-extrabold uppercase tracking-wider text-slate-300 flex items-center justify-between">
-                            <span>TEAM 1 RALLIES</span>
-                            <span class="text-[10px] font-mono text-slate-500">1 / 2 / 3</span>
-                        </div>
-                        <div class="grid grid-cols-3 gap-1.5">
-                            <button id="instant-btn-1-1" onclick="window.handleInstantCallout('team1', 'CALL', 1)" title="Call Team 1: 1 Rally" class="py-2 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-display font-extrabold text-xs border border-emerald-400 shadow transition active:scale-95 flex items-center justify-center gap-1">
-                                <i class="fa-solid fa-user text-[11px]"></i>
-                                <span>1</span>
-                            </button>
-                            <button id="instant-btn-1-2" onclick="window.handleInstantCallout('team1', 'CALL', 2)" title="Call Team 1: 2 Rallies" class="py-2 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-display font-extrabold text-xs border border-emerald-400 shadow transition active:scale-95 flex items-center justify-center gap-1">
-                                <span class="inline-flex items-center -space-x-1"><i class="fa-solid fa-user text-[10px]"></i><i class="fa-solid fa-user text-[10px]"></i></span>
-                                <span>2</span>
-                            </button>
-                            <button id="instant-btn-1-3" onclick="window.handleInstantCallout('team1', 'CALL', 3)" title="Call Team 1: 3 Rallies" class="py-2 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-display font-extrabold text-xs border border-emerald-400 shadow transition active:scale-95 flex items-center justify-center gap-1">
-                                <span class="inline-flex items-center -space-x-1"><i class="fa-solid fa-user text-[10px]"></i><i class="fa-solid fa-user text-[10px]"></i><i class="fa-solid fa-user text-[10px]"></i></span>
-                                <span>3</span>
-                            </button>
-                        </div>
-                        <div class="grid grid-cols-3 gap-1.5">
-                            <button id="cancel-btn-1-1" onclick="window.handleInstantCallout('team1', 'CANCEL', 1)" title="Cancel Team 1: 1 Rally" class="py-1.5 px-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-300 font-display font-bold text-[11px] border border-amber-500/40 transition active:scale-95 flex items-center justify-center gap-1">
-                                <i class="fa-solid fa-ban text-[10px]"></i>
-                                <i class="fa-solid fa-user text-[9px]"></i>
-                                <span>1</span>
-                            </button>
-                            <button id="cancel-btn-1-2" onclick="window.handleInstantCallout('team1', 'CANCEL', 2)" title="Cancel Team 1: 2 Rallies" class="py-1.5 px-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-300 font-display font-bold text-[11px] border border-amber-500/40 transition active:scale-95 flex items-center justify-center gap-1">
-                                <i class="fa-solid fa-ban text-[10px]"></i>
-                                <span class="inline-flex items-center -space-x-1"><i class="fa-solid fa-user text-[9px]"></i><i class="fa-solid fa-user text-[9px]"></i></span>
-                                <span>2</span>
-                            </button>
-                            <button id="cancel-btn-1-3" onclick="window.handleInstantCallout('team1', 'CANCEL', 3)" title="Cancel Team 1: 3 Rallies" class="py-1.5 px-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-300 font-display font-bold text-[11px] border border-amber-500/40 transition active:scale-95 flex items-center justify-center gap-1">
-                                <i class="fa-solid fa-ban text-[10px]"></i>
-                                <span class="inline-flex items-center -space-x-1"><i class="fa-solid fa-user text-[9px]"></i><i class="fa-solid fa-user text-[9px]"></i><i class="fa-solid fa-user text-[9px]"></i></span>
-                                <span>3</span>
-                            </button>
-                        </div>
+            <div class="flex flex-col gap-3.5 pt-2">
+                <!-- 3 TEAM CALLER OPTIONS (ORIGINAL CALL / CANCEL PER TEAM) -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <!-- Team 1 -->
+                    <div id="command-group-1" class="flex flex-col gap-1.5">
+                        <button id="instant-btn-1" onclick="window.handleInstantCallout('team1', 'CALL')" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-display font-extrabold text-xs uppercase tracking-wider border border-emerald-400 shadow transition active:scale-95 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-bullhorn text-xs"></i>
+                            <span id="instant-label-1">CALL TEAM 1</span>
+                        </button>
+                        <button id="cancel-btn-1" onclick="window.handleInstantCallout('team1', 'CANCEL')" class="py-1.5 px-3 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-300 font-display font-bold text-[11px] uppercase tracking-wider border border-amber-500/40 transition active:scale-95 flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-ban text-[10px]"></i>
+                            <span id="cancel-label-1">CANCEL TEAM 1</span>
+                        </button>
                     </div>
 
-                    <!-- Team 2 Controls -->
-                    <div id="command-group-2" class="bg-slate-950/75 border border-slate-800 rounded-xl p-2.5 flex flex-col gap-2">
-                        <div class="text-[11px] font-display font-extrabold uppercase tracking-wider text-slate-300 flex items-center justify-between">
-                            <span>TEAM 2 RALLIES</span>
-                            <span class="text-[10px] font-mono text-slate-500">1 / 2 / 3</span>
-                        </div>
-                        <div class="grid grid-cols-3 gap-1.5">
-                            <button id="instant-btn-2-1" onclick="window.handleInstantCallout('team2', 'CALL', 1)" title="Call Team 2: 1 Rally" class="py-2 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-display font-extrabold text-xs border border-emerald-400 shadow transition active:scale-95 flex items-center justify-center gap-1">
-                                <i class="fa-solid fa-user text-[11px]"></i>
-                                <span>1</span>
-                            </button>
-                            <button id="instant-btn-2-2" onclick="window.handleInstantCallout('team2', 'CALL', 2)" title="Call Team 2: 2 Rallies" class="py-2 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-display font-extrabold text-xs border border-emerald-400 shadow transition active:scale-95 flex items-center justify-center gap-1">
-                                <span class="inline-flex items-center -space-x-1"><i class="fa-solid fa-user text-[10px]"></i><i class="fa-solid fa-user text-[10px]"></i></span>
-                                <span>2</span>
-                            </button>
-                            <button id="instant-btn-2-3" onclick="window.handleInstantCallout('team2', 'CALL', 3)" title="Call Team 2: 3 Rallies" class="py-2 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-display font-extrabold text-xs border border-emerald-400 shadow transition active:scale-95 flex items-center justify-center gap-1">
-                                <span class="inline-flex items-center -space-x-1"><i class="fa-solid fa-user text-[10px]"></i><i class="fa-solid fa-user text-[10px]"></i><i class="fa-solid fa-user text-[10px]"></i></span>
-                                <span>3</span>
-                            </button>
-                        </div>
-                        <div class="grid grid-cols-3 gap-1.5">
-                            <button id="cancel-btn-2-1" onclick="window.handleInstantCallout('team2', 'CANCEL', 1)" title="Cancel Team 2: 1 Rally" class="py-1.5 px-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-300 font-display font-bold text-[11px] border border-amber-500/40 transition active:scale-95 flex items-center justify-center gap-1">
-                                <i class="fa-solid fa-ban text-[10px]"></i>
-                                <i class="fa-solid fa-user text-[9px]"></i>
-                                <span>1</span>
-                            </button>
-                            <button id="cancel-btn-2-2" onclick="window.handleInstantCallout('team2', 'CANCEL', 2)" title="Cancel Team 2: 2 Rallies" class="py-1.5 px-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-300 font-display font-bold text-[11px] border border-amber-500/40 transition active:scale-95 flex items-center justify-center gap-1">
-                                <i class="fa-solid fa-ban text-[10px]"></i>
-                                <span class="inline-flex items-center -space-x-1"><i class="fa-solid fa-user text-[9px]"></i><i class="fa-solid fa-user text-[9px]"></i></span>
-                                <span>2</span>
-                            </button>
-                            <button id="cancel-btn-2-3" onclick="window.handleInstantCallout('team2', 'CANCEL', 3)" title="Cancel Team 2: 3 Rallies" class="py-1.5 px-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-300 font-display font-bold text-[11px] border border-amber-500/40 transition active:scale-95 flex items-center justify-center gap-1">
-                                <i class="fa-solid fa-ban text-[10px]"></i>
-                                <span class="inline-flex items-center -space-x-1"><i class="fa-solid fa-user text-[9px]"></i><i class="fa-solid fa-user text-[9px]"></i><i class="fa-solid fa-user text-[9px]"></i></span>
-                                <span>3</span>
-                            </button>
-                        </div>
+                    <!-- Team 2 -->
+                    <div id="command-group-2" class="flex flex-col gap-1.5">
+                        <button id="instant-btn-2" onclick="window.handleInstantCallout('team2', 'CALL')" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-display font-extrabold text-xs uppercase tracking-wider border border-emerald-400 shadow transition active:scale-95 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-bullhorn text-xs"></i>
+                            <span id="instant-label-2">CALL TEAM 2</span>
+                        </button>
+                        <button id="cancel-btn-2" onclick="window.handleInstantCallout('team2', 'CANCEL')" class="py-1.5 px-3 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-300 font-display font-bold text-[11px] uppercase tracking-wider border border-amber-500/40 transition active:scale-95 flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-ban text-[10px]"></i>
+                            <span id="cancel-label-2">CANCEL TEAM 2</span>
+                        </button>
                     </div>
 
-                    <!-- Team 3 Controls -->
-                    <div id="command-group-3" class="bg-slate-950/75 border border-slate-800 rounded-xl p-2.5 flex flex-col gap-2">
-                        <div class="text-[11px] font-display font-extrabold uppercase tracking-wider text-slate-300 flex items-center justify-between">
-                            <span>TEAM 3 RALLIES</span>
-                            <span class="text-[10px] font-mono text-slate-500">1 / 2 / 3</span>
-                        </div>
-                        <div class="grid grid-cols-3 gap-1.5">
-                            <button id="instant-btn-3-1" onclick="window.handleInstantCallout('team3', 'CALL', 1)" title="Call Team 3: 1 Rally" class="py-2 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-display font-extrabold text-xs border border-emerald-400 shadow transition active:scale-95 flex items-center justify-center gap-1">
-                                <i class="fa-solid fa-user text-[11px]"></i>
-                                <span>1</span>
-                            </button>
-                            <button id="instant-btn-3-2" onclick="window.handleInstantCallout('team3', 'CALL', 2)" title="Call Team 3: 2 Rallies" class="py-2 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-display font-extrabold text-xs border border-emerald-400 shadow transition active:scale-95 flex items-center justify-center gap-1">
-                                <span class="inline-flex items-center -space-x-1"><i class="fa-solid fa-user text-[10px]"></i><i class="fa-solid fa-user text-[10px]"></i></span>
-                                <span>2</span>
-                            </button>
-                            <button id="instant-btn-3-3" onclick="window.handleInstantCallout('team3', 'CALL', 3)" title="Call Team 3: 3 Rallies" class="py-2 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-display font-extrabold text-xs border border-emerald-400 shadow transition active:scale-95 flex items-center justify-center gap-1">
-                                <span class="inline-flex items-center -space-x-1"><i class="fa-solid fa-user text-[10px]"></i><i class="fa-solid fa-user text-[10px]"></i><i class="fa-solid fa-user text-[10px]"></i></span>
-                                <span>3</span>
-                            </button>
-                        </div>
-                        <div class="grid grid-cols-3 gap-1.5">
-                            <button id="cancel-btn-3-1" onclick="window.handleInstantCallout('team3', 'CANCEL', 1)" title="Cancel Team 3: 1 Rally" class="py-1.5 px-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-300 font-display font-bold text-[11px] border border-amber-500/40 transition active:scale-95 flex items-center justify-center gap-1">
-                                <i class="fa-solid fa-ban text-[10px]"></i>
-                                <i class="fa-solid fa-user text-[9px]"></i>
-                                <span>1</span>
-                            </button>
-                            <button id="cancel-btn-3-2" onclick="window.handleInstantCallout('team3', 'CANCEL', 2)" title="Cancel Team 3: 2 Rallies" class="py-1.5 px-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-300 font-display font-bold text-[11px] border border-amber-500/40 transition active:scale-95 flex items-center justify-center gap-1">
-                                <i class="fa-solid fa-ban text-[10px]"></i>
-                                <span class="inline-flex items-center -space-x-1"><i class="fa-solid fa-user text-[9px]"></i><i class="fa-solid fa-user text-[9px]"></i></span>
-                                <span>2</span>
-                            </button>
-                            <button id="cancel-btn-3-3" onclick="window.handleInstantCallout('team3', 'CANCEL', 3)" title="Cancel Team 3: 3 Rallies" class="py-1.5 px-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-300 font-display font-bold text-[11px] border border-amber-500/40 transition active:scale-95 flex items-center justify-center gap-1">
-                                <i class="fa-solid fa-ban text-[10px]"></i>
-                                <span class="inline-flex items-center -space-x-1"><i class="fa-solid fa-user text-[9px]"></i><i class="fa-solid fa-user text-[9px]"></i><i class="fa-solid fa-user text-[9px]"></i></span>
-                                <span>3</span>
-                            </button>
-                        </div>
+                    <!-- Team 3 -->
+                    <div id="command-group-3" class="flex flex-col gap-1.5">
+                        <button id="instant-btn-3" onclick="window.handleInstantCallout('team3', 'CALL')" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-display font-extrabold text-xs uppercase tracking-wider border border-emerald-400 shadow transition active:scale-95 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-bullhorn text-xs"></i>
+                            <span id="instant-label-3">CALL TEAM 3</span>
+                        </button>
+                        <button id="cancel-btn-3" onclick="window.handleInstantCallout('team3', 'CANCEL')" class="py-1.5 px-3 rounded-lg bg-slate-900 hover:bg-slate-800 text-amber-300 font-display font-bold text-[11px] uppercase tracking-wider border border-amber-500/40 transition active:scale-95 flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-ban text-[10px]"></i>
+                            <span id="cancel-label-3">CANCEL TEAM 3</span>
+                        </button>
                     </div>
                 </div>
 
+                <!-- NEW SECTION: 9 INDIVIDUAL RALLIES & CORRESPONDING CANCEL BUTTONS -->
+                <div class="pt-2.5 border-t border-slate-800/80 flex flex-col gap-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-display font-extrabold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
+                            <i class="fa-solid fa-crosshairs"></i>
+                            <span>Individual Rallies (1 – 9) & Cancel Controls</span>
+                        </span>
+                        <span class="text-[10px] font-mono text-slate-500">Independent Rally Slots</span>
+                    </div>
+                    <div id="individual-rallies-grid" class="grid grid-cols-3 sm:grid-cols-9 gap-2"></div>
+                </div>
+
                 <!-- SOLO CASTLE DISPATCH ROW (NOT SPEEDED vs SPEEDED IMMEDIATE RED HUD) -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 border-t border-slate-800/80">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-slate-800/80">
                     <button id="solo-nospeed-btn" onclick="window.handleSoloCallout(false)" class="py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-500 text-slate-950 font-display font-extrabold text-xs uppercase tracking-wider border border-sky-300 shadow transition active:scale-95 flex items-center justify-center gap-2">
                         <i class="fa-solid fa-person-running text-sm"></i>
                         <span>SOLO CASTLE (NOT SPEEDED)</span>
@@ -360,7 +283,7 @@
             <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-2">
                 <i class="fa-solid fa-layer-group text-amber-400"></i> <span id="ui-log-standalone-title">Log Standalone Rally:</span>
             </div>
-            <div id="action-cluster-bar" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+            <div id="action-cluster-bar" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
         </div>
 
         <div id="undo-toast" class="hidden px-4 py-3 bg-amber-500/20 border border-amber-500/40 rounded-xl text-amber-300 text-xs font-bold flex items-center justify-between gap-3">
@@ -380,7 +303,7 @@
             <span id="threat-count-badge" class="bg-slate-800 text-slate-300 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border border-slate-700">0 Active Rallies</span>
         </div>
 
-        <div id="threat-feed" class="flex flex-col gap-4">
+        <div id="threat-feed" class="flex-grow flex flex-col gap-4">
             <div id="empty-msg" class="text-center py-16 px-4 bg-slate-900/40 border-2 border-dashed border-slate-800 rounded-2xl flex flex-col items-center justify-center gap-3">
                 <div class="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center text-slate-500 text-xl">
                     <i class="fa-solid fa-shield-halved"></i>
@@ -780,9 +703,8 @@
             rosterCollRef = collection(db, "sessions", activeFirestoreRoomId, "roster");
 
             updateRoomHeaderUI();
-            renderOccupantButtons();
             renderActionCluster();
-            renderInstantCommandDeck();
+            renderIndividualRalliesGrid();
             renderRosterList();
             calculateCustomSync();
             updateDashboard();
@@ -892,7 +814,6 @@
                 shareFullTitle: "Full Orders",
                 shareFullSub: "Complete breakdown",
                 liveDispatch: "LIVE DISPATCH",
-                occupantLabel: "Castle Occupant:",
                 castleSwapBtn: "CASTLE SWAP",
                 notifyExpelBtn: "NOTIFY: EXPEL ALL",
                 commandDeckTitle: "Instant Command Deck (Direct Manual Dispatch)",
@@ -972,7 +893,6 @@
                 shareFullTitle: "完整戰術指令",
                 shareFullSub: "詳細秒數與偏差明細",
                 liveDispatch: "即時廣播",
-                occupantLabel: "城堡占領者:",
                 castleSwapBtn: "城堡切換",
                 notifyExpelBtn: "通知：撤離所有部隊",
                 commandDeckTitle: "手動集結指揮台 (即時派發)",
@@ -1052,7 +972,6 @@
                 shareFullTitle: "完整战术指令",
                 shareFullSub: "详细秒数与偏差明细",
                 liveDispatch: "实时广播",
-                occupantLabel: "城堡占领者:",
                 castleSwapBtn: "城堡切换",
                 notifyExpelBtn: "通知：撤离所有部队",
                 commandDeckTitle: "手动集结指挥台 (实时派发)",
@@ -1132,7 +1051,6 @@
                 shareFullTitle: "Sve Naredbe",
                 shareFullSub: "Potpuni pregled",
                 liveDispatch: "UŽIVO",
-                occupantLabel: "Okupator Zamka:",
                 castleSwapBtn: "ZAMJENA ZAMKA",
                 notifyExpelBtn: "OBAVIJEST: EVAKUIRAJ SVE",
                 commandDeckTitle: "Naredbena Ploča (Izravno Slanje)",
@@ -1212,7 +1130,6 @@
                 shareFullTitle: "Órdenes Completas",
                 shareFullSub: "Desglose completo",
                 liveDispatch: "DESPACHO EN VIVO",
-                occupantLabel: "Ocupante del Castillo:",
                 castleSwapBtn: "CAMBIO DE CASTILLO",
                 notifyExpelBtn: "NOTIFICAR: EVACUAR TODO",
                 commandDeckTitle: "Panel de Control Instantáneo (Manual)",
@@ -1292,7 +1209,6 @@
                 shareFullTitle: "전체 상세 오더",
                 shareFullSub: "전체 시간 및 오프셋 내역",
                 liveDispatch: "실시간 브로드캐스트",
-                occupantLabel: "캐슬 점령팀:",
                 castleSwapBtn: "캐슬 교체",
                 notifyExpelBtn: "알림: 전 부대 철수",
                 commandDeckTitle: "수동 집결 지휘대 (수동 즉시 발령)",
@@ -1396,7 +1312,6 @@
             setTxt('ui-share-full-sub', t.shareFullSub);
 
             setTxt('ui-live-dispatch-tag', t.liveDispatch);
-            setTxt('ui-occupant-label', t.occupantLabel);
             setTxt('ui-btn-castle-swap', t.castleSwapBtn);
             setTxt('ui-btn-notify-expel', t.notifyExpelBtn);
             setTxt('ui-command-deck-title', t.commandDeckTitle);
@@ -1412,6 +1327,7 @@
             renderCustomSlotInputs();
             renderCustomCards(Date.now());
             renderActionCluster();
+            renderIndividualRalliesGrid();
             renderCommandDeckLockState();
             updateDashboard();
         }
@@ -1427,6 +1343,7 @@
         const COMMANDER_PIN = 'WOS4336TD';
 
         let isCommanderUnlocked = sessionStorage.getItem('svs_commander_unlocked') === 'true';
+        // Retained silently in Firestore document payload to satisfy Firestore rules (`hasAll(['castleOccupant'])`)
         let castleOccupant = 'ENEMY';
 
         let audioEnabled = true;
@@ -1437,6 +1354,8 @@
         let currentUser = null;
         let lastHandledInstantTime = 0;
         let lastPlayedCalloutTimestamp = 0;
+        let lastHandledIndividualTime = 0;
+        let lastPlayedIndividualTimestamp = 0;
         let lastHandledSoloTime = 0;
         let lastPlayedSoloTimestamp = 0;
         let lastHandledExpelTime = 0;
@@ -1467,10 +1386,9 @@
 
         let activeMainTab = 'radar';
         let allianceRoster = [];
-        // Default to 2 Rallies with 0 offset
         let customSlots = getDefaultCustomSlots();
-        let customPath = 'timer'; // Defaults to Countdown
-        let customTimerSec = 5;   // Defaults to 00:05
+        let customPath = 'timer';
+        let customTimerSec = 5;
         let customUseUTC = true;
         let customTImpact = null;
         let customTRallyStart = null;
@@ -1670,21 +1588,19 @@
                             roomSlug: activeRoomSlug || "MAIN",
                             castleOccupant: 'ENEMY',
                             expelAlert: { active: false, timestamp: 0 },
-                            instantCallout: { teamKey: '', count: 1, timestamp: 0 },
+                            instantCallout: { teamKey: '', timestamp: 0 },
+                            individualCallout: { rallyNum: 1, action: 'CALL', timestamp: 0 },
                             soloCallout: { speeded: false, timestamp: 0 }
                         }).catch(() => {});
                         return;
                     }
 
                     const data = snapshot.data();
-                    if (data.castleOccupant && data.castleOccupant !== castleOccupant) {
+                    if (data.castleOccupant) {
                         castleOccupant = data.castleOccupant;
-                        renderOccupantButtons();
-                        renderActionCluster();
-                        renderInstantCommandDeck();
                     }
 
-                    // Room-scoped Instant Callout (1, 2, or 3 Rallies)
+                    // Room-scoped Team Instant Callout
                     if (data.instantCallout && data.instantCallout.timestamp) {
                         const eventTime = data.instantCallout.timestamp;
                         const isSelfTrigger = (eventTime === lastPlayedCalloutTimestamp);
@@ -1695,11 +1611,29 @@
                             lastHandledInstantTime = eventTime;
                             const teamKey = data.instantCallout.teamKey;
                             const action = data.instantCallout.action || "CALL";
-                            const count = Number(data.instantCallout.count) || 1;
 
-                            triggerVisualFlashOverlay(teamKey, action, count);
+                            triggerVisualFlashOverlay(teamKey, action);
                             if (!isSelfTrigger) {
-                                playTeamAudioProfile(teamKey, action, count);
+                                playTeamAudioProfile(teamKey, action);
+                            }
+                        }
+                    }
+
+                    // Room-scoped Individual Rally Callout (1 - 9)
+                    if (data.individualCallout && data.individualCallout.timestamp) {
+                        const eventTime = data.individualCallout.timestamp;
+                        const isSelfTrigger = (eventTime === lastPlayedIndividualTimestamp);
+                        const isNewEvent = (eventTime > lastHandledIndividualTime);
+                        const isFresh = (Date.now() - eventTime < 10000);
+
+                        if (isNewEvent && isFresh) {
+                            lastHandledIndividualTime = eventTime;
+                            const rallyNum = Number(data.individualCallout.rallyNum) || 1;
+                            const action = data.individualCallout.action || "CALL";
+
+                            triggerIndividualVisualOverlay(rallyNum, action);
+                            if (!isSelfTrigger) {
+                                playIndividualAudioProfile(rallyNum, action);
                             }
                         }
                     }
@@ -1824,7 +1758,8 @@
             }
         }
 
-        async function handleInstantCallout(teamKey, action = "CALL", count = 1) {
+        // --- TEAM CALLOUT HANDLERS (ORIGINAL 3 CALLERS) ---
+        async function handleInstantCallout(teamKey, action = "CALL") {
             if (audioCtx && audioCtx.state === 'suspended') {
                 try { await audioCtx.resume(); } catch (e) {}
             }
@@ -1836,17 +1771,97 @@
             lastPlayedCalloutTimestamp = calloutTime;
             lastHandledInstantTime = calloutTime;
 
-            triggerVisualFlashOverlay(teamKey, action, count);
+            triggerVisualFlashOverlay(teamKey, action);
             triggerHeaderAlertPulse();
-            playTeamAudioProfile(teamKey, action, count);
+            playTeamAudioProfile(teamKey, action);
 
             if (currentUser) {
                 updateDoc(sessionDocRef, {
-                    instantCallout: { teamKey, action, count, timestamp: calloutTime }
+                    instantCallout: { teamKey, action, timestamp: calloutTime }
                 }).catch(() => {});
             }
         }
 
+        // --- INDIVIDUAL RALLIES (1 - 9) HANDLERS ---
+        function renderIndividualRalliesGrid() {
+            const container = document.getElementById('individual-rallies-grid');
+            if (!container) return;
+
+            let html = '';
+            for (let i = 1; i <= 9; i++) {
+                html += `
+                    <div class="flex flex-col gap-1 bg-slate-950/80 p-1.5 rounded-xl border border-slate-800">
+                        <button id="indiv-call-btn-${i}" onclick="window.handleIndividualRallyCallout(${i}, 'CALL')" title="Call Rally ${i}" class="py-2 px-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-slate-950 font-display font-extrabold text-[11px] uppercase tracking-wider border border-sky-300 shadow transition active:scale-95 flex items-center justify-center gap-1">
+                            <i class="fa-solid fa-flag text-[10px]"></i>
+                            <span>R${i}</span>
+                        </button>
+                        <button id="indiv-cancel-btn-${i}" onclick="window.handleIndividualRallyCallout(${i}, 'CANCEL')" title="Cancel Rally ${i}" class="py-1 px-1 rounded-md bg-slate-900 hover:bg-slate-800 text-amber-300 font-display font-bold text-[10px] uppercase tracking-wider border border-amber-500/40 transition active:scale-95 flex items-center justify-center gap-1">
+                            <i class="fa-solid fa-ban text-[9px]"></i>
+                            <span>C${i}</span>
+                        </button>
+                    </div>
+                `;
+            }
+            container.innerHTML = html;
+        }
+
+        async function handleIndividualRallyCallout(rallyNum, action = "CALL") {
+            if (audioCtx && audioCtx.state === 'suspended') {
+                try { await audioCtx.resume(); } catch (e) {}
+            }
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+
+            const calloutTime = Date.now();
+            lastPlayedIndividualTimestamp = calloutTime;
+            lastHandledIndividualTime = calloutTime;
+
+            triggerIndividualVisualOverlay(rallyNum, action);
+            triggerHeaderAlertPulse();
+            playIndividualAudioProfile(rallyNum, action);
+
+            if (currentUser) {
+                updateDoc(sessionDocRef, {
+                    individualCallout: { rallyNum, action, timestamp: calloutTime }
+                }).catch(() => {});
+            }
+        }
+
+        function triggerIndividualVisualOverlay(rallyNum, action = "CALL") {
+            triggerGlobalTickerAlert(`RALLY ${rallyNum}`, action === "CANCEL" ? "INDIV_CANCEL" : "INDIV_CALL");
+            const btnId = action === "CANCEL" ? `indiv-cancel-btn-${rallyNum}` : `indiv-call-btn-${rallyNum}`;
+            const btn = document.getElementById(btnId);
+            if (btn && btn.offsetParent !== null) {
+                btn.classList.remove('flash-trigger');
+                void btn.offsetWidth;
+                btn.classList.add('flash-trigger');
+                setTimeout(() => btn.classList.remove('flash-trigger'), 600);
+            }
+        }
+
+        function playIndividualAudioProfile(rallyNum, action = "CALL") {
+            if (!audioEnabled) return;
+            if (action === "CANCEL") {
+                playBeep(440, 0.15);
+                setTimeout(() => playBeep(330, 0.25), 150);
+            } else {
+                playBeep(920, 0.22);
+            }
+
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const phrase = action === "CANCEL"
+                    ? `Cancel Rally ${rallyNum}! Abort march!`
+                    : `Rally ${rallyNum}, Open Rally Now!`;
+                const msg = new SpeechSynthesisUtterance(phrase);
+                msg.lang = currentLang === 'auto' ? (navigator.language || 'en-US') : currentLang;
+                msg.rate = 1.25;
+                window.speechSynthesis.speak(msg);
+            }
+        }
+
+        // --- SOLO CALLOUT HANDLERS ---
         async function handleSoloCallout(speeded = false) {
             if (audioCtx && audioCtx.state === 'suspended') {
                 try { await audioCtx.resume(); } catch (e) {}
@@ -1903,7 +1918,7 @@
             }
         }
 
-        function triggerGlobalTickerAlert(teamKey, action = "CALL", count = 1) {
+        function triggerGlobalTickerAlert(targetLabel, action = "CALL") {
             const ticker = document.getElementById('global-alert-ticker');
             const textEl = document.getElementById('ticker-text');
             const iconEl = document.getElementById('ticker-icon');
@@ -1915,7 +1930,6 @@
             const roomPrefix = activeRoomSlug ? `[${activeRoomSlug}] ` : "";
             let notifyTitle = `${roomPrefix}SvS Dispatch`;
             let notifyBody = "";
-            const rallyWord = count === 1 ? "1 RALLY" : `${count} RALLIES`;
 
             if (action === 'SOLO_SPEEDED') {
                 textEl.innerText = `🚨 SOLO CASTLE IMMEDIATELY — SPEEDED! 🚨`;
@@ -1977,34 +1991,64 @@
                     borderColor: '#f59e0b',
                     textColor: '#fde68a'
                 };
-            } else if (action === 'CANCEL') {
-                const label = getTeamLabel(teamKey).toUpperCase();
-                textEl.innerText = `🚫 CANCEL ${label}: ${rallyWord}! ABORT MARCH!`;
+            } else if (action === 'INDIV_CANCEL') {
+                textEl.innerText = `🚫 CANCEL ${targetLabel}! ABORT RALLY MARCH!`;
                 ticker.className = "mb-3 px-4 py-2.5 rounded-xl bg-slate-900 border-2 border-amber-400 text-amber-200 font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-2xl flex items-center justify-between flash-trigger";
                 iconEl.className = "fa-solid fa-ban text-base text-amber-400 animate-pulse";
-                notifyTitle = `${roomPrefix}🚫 CANCEL ${label} (${rallyWord})`;
-                notifyBody = `Cancel ${rallyWord} for ${label}!`;
+                notifyTitle = `${roomPrefix}🚫 CANCEL ${targetLabel}`;
+                notifyBody = `Cancel ${targetLabel}!`;
                 activePipAlert = {
                     active: true,
                     action: 'CANCEL',
-                    text: `CANCEL ${label}: ${rallyWord}`,
+                    text: `CANCEL ${targetLabel}!`,
+                    subtext: 'ABORT RALLY MARCH NOW',
+                    bgColor: '#1e1b18',
+                    borderColor: '#fbbf24',
+                    textColor: '#fde68a'
+                };
+            } else if (action === 'INDIV_CALL') {
+                textEl.innerText = `⚡ DISPATCH: ${targetLabel} — OPEN RALLY NOW!`;
+                ticker.className = "mb-3 px-4 py-2.5 rounded-xl bg-sky-950/95 border-2 border-sky-400 text-sky-100 font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-2xl flex items-center justify-between flash-trigger";
+                iconEl.className = "fa-solid fa-flag text-base text-sky-400 animate-pulse";
+                notifyTitle = `${roomPrefix}⚡ ${targetLabel}`;
+                notifyBody = `${targetLabel}, Open Rally Now!`;
+                activePipAlert = {
+                    active: true,
+                    action: 'CALL',
+                    text: `${targetLabel} — OPEN RALLY!`,
+                    subtext: 'LAUNCH RALLY MARCH NOW',
+                    bgColor: '#0c4a6e',
+                    borderColor: '#38bdf8',
+                    textColor: '#e0f2fe'
+                };
+            } else if (action === 'CANCEL') {
+                const label = getTeamLabel(targetLabel).toUpperCase();
+                textEl.innerText = `🚫 CANCEL RALLY FOR ${label}! ABORT MARCH!`;
+                ticker.className = "mb-3 px-4 py-2.5 rounded-xl bg-slate-900 border-2 border-amber-400 text-amber-200 font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-2xl flex items-center justify-between flash-trigger";
+                iconEl.className = "fa-solid fa-ban text-base text-amber-400 animate-pulse";
+                notifyTitle = `${roomPrefix}🚫 CANCEL ${label}`;
+                notifyBody = `Cancel Rally for ${label}!`;
+                activePipAlert = {
+                    active: true,
+                    action: 'CANCEL',
+                    text: `CANCEL ${label} RALLY!`,
                     subtext: 'ABORT RALLY MARCH NOW',
                     bgColor: '#1e1b18',
                     borderColor: '#fbbf24',
                     textColor: '#fde68a'
                 };
             } else {
-                const label = getTeamLabel(teamKey).toUpperCase();
-                textEl.innerText = `⚡ DISPATCH: ${label} — OPEN ${rallyWord} NOW!`;
+                const label = getTeamLabel(targetLabel).toUpperCase();
+                textEl.innerText = `⚡ DISPATCH: ${label} — OPEN RALLY NOW!`;
                 ticker.className = "mb-3 px-4 py-2.5 rounded-xl bg-emerald-950/95 border-2 border-emerald-400 text-emerald-100 font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-2xl flex items-center justify-between flash-trigger";
                 iconEl.className = "fa-solid fa-bullhorn text-base text-emerald-400 animate-pulse";
-                notifyTitle = `${roomPrefix}⚡ ${label}: OPEN ${rallyWord}`;
-                notifyBody = `${label}, Open ${rallyWord} Now!`;
+                notifyTitle = `${roomPrefix}⚡ ${label}`;
+                notifyBody = `${label}, Open Rally Now!`;
                 activePipAlert = {
                     active: true,
                     action: 'CALL',
-                    text: `${label} — OPEN ${rallyWord}!`,
-                    subtext: `LAUNCH ${rallyWord} NOW`,
+                    text: `${label} — OPEN RALLY!`,
+                    subtext: 'LAUNCH RALLY MARCH NOW',
                     bgColor: '#022c22',
                     borderColor: '#34d399',
                     textColor: '#a7f3d0'
@@ -2022,11 +2066,11 @@
             }, 4500);
         }
 
-        function triggerVisualFlashOverlay(teamKey, action = "CALL", count = 1) {
-            triggerGlobalTickerAlert(teamKey, action, count);
+        function triggerVisualFlashOverlay(teamKey, action = "CALL") {
+            triggerGlobalTickerAlert(teamKey, action);
 
             const teamNum = teamKey === 'team1' ? 1 : teamKey === 'team2' ? 2 : 3;
-            const btnId = action === "CANCEL" ? `cancel-btn-${teamNum}-${count}` : `instant-btn-${teamNum}-${count}`;
+            const btnId = action === "CANCEL" ? `cancel-btn-${teamNum}` : `instant-btn-${teamNum}`;
             const btn = document.getElementById(btnId);
 
             if (btn && btn.offsetParent !== null) {
@@ -2077,11 +2121,10 @@
             ctx.textAlign = 'left';
             ctx.fillText(activeRoomSlug ? `HUD • ${activeRoomSlug}` : 'SVS TACTICAL HUD', 24, 39);
 
-            const occLabel = castleOccupant === 'ENEMY' ? 'OCCUPANT: ENEMY' : `OCCUPANT: ${getTeamLabel(castleOccupant).toUpperCase()}`;
             ctx.font = '700 15px "Inter", sans-serif';
             ctx.textAlign = 'right';
-            ctx.fillStyle = castleOccupant === 'ENEMY' ? '#f87171' : '#34d399';
-            ctx.fillText(occLabel, w - 24, 38);
+            ctx.fillStyle = '#38bdf8';
+            ctx.fillText('LIVE RADAR', w - 24, 38);
 
             const targetCustomTrig = (activePipCustomTriggerId && customTriggers[activePipCustomTriggerId])
                 ? customTriggers[activePipCustomTriggerId]
@@ -2356,13 +2399,13 @@
                 drawer.classList.remove('hidden');
                 setTimeout(() => {
                     drawer.classList.remove('max-h-0', 'opacity-0');
-                    drawer.classList.add('max-h-[32rem]', 'opacity-100');
+                    drawer.classList.add('max-h-[40rem]', 'opacity-100');
                 }, 10);
                 icon.className = 'fa-solid fa-lock-open text-xs text-emerald-400';
                 label.innerText = t.lockDeck;
                 btn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-emerald-500/30 transition flex items-center gap-1.5';
             } else {
-                drawer.classList.remove('max-h-[32rem]', 'opacity-100');
+                drawer.classList.remove('max-h-[40rem]', 'opacity-100');
                 drawer.classList.add('max-h-0', 'opacity-0');
                 setTimeout(() => {
                     drawer.classList.add('hidden');
@@ -2373,7 +2416,7 @@
             }
         }
 
-        function playTeamAudioProfile(teamKey, action = "CALL", count = 1) {
+        function playTeamAudioProfile(teamKey, action = "CALL") {
             if (!audioEnabled) return;
 
             if (action === "CANCEL") {
@@ -2384,49 +2427,7 @@
             }
 
             const teamNum = teamKey === 'team1' ? 1 : teamKey === 'team2' ? 2 : 3;
-            speakCallout(teamNum, action, count);
-        }
-
-        // Occupant Selector (Open to Watchers)
-        function setCastleOccupant(occupant) {
-            castleOccupant = occupant;
-            renderOccupantButtons();
-            renderActionCluster();
-            renderInstantCommandDeck();
-            if (currentUser) {
-                updateDoc(sessionDocRef, { castleOccupant: occupant }).catch(() => {});
-            }
-            updateDashboard();
-        }
-
-        function renderInstantCommandDeck() {
-            const normalizedOccupant = (castleOccupant || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-
-            [1, 2, 3].forEach(num => {
-                const group = document.getElementById(`command-group-${num}`);
-                if (!group) return;
-
-                const teamKey = `team${num}`;
-                if (normalizedOccupant === teamKey) {
-                    group.classList.add('hidden');
-                } else {
-                    group.classList.remove('hidden');
-                }
-            });
-        }
-
-        function renderOccupantButtons() {
-            ['ENEMY', 'TEAM_1', 'TEAM_2', 'TEAM_3'].forEach(occ => {
-                const btn = document.getElementById(`occupant-${occ}`);
-                if (!btn) return;
-                if (castleOccupant === occ) {
-                    btn.className = occ === 'ENEMY' 
-                        ? 'px-3 py-1 rounded-lg text-xs font-bold bg-red-600 text-white shadow'
-                        : 'px-3 py-1 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 shadow';
-                } else {
-                    btn.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-slate-900 text-slate-400 hover:text-slate-200';
-                }
-            });
+            speakCallout(teamNum, action);
         }
 
         function renderActionCluster() {
@@ -2442,18 +2443,13 @@
             `;
 
             ['team1', 'team2', 'team3'].forEach(teamKey => {
-                const normalizedOccupant = castleOccupant.toLowerCase().replace(/[^a-z0-9]/g, '');
-                const normalizedKey = teamKey.toLowerCase().replace(/[^a-z0-9]/g, '');
-
-                if (normalizedOccupant !== normalizedKey) {
-                    const label = getTeamLabel(teamKey);
-                    html += `
-                        <button onclick="window.spawnSingleRally('${teamKey.toUpperCase()}')" class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-display font-extrabold text-xs uppercase tracking-wider border border-emerald-300 shadow-lg active:scale-95 transition flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-shield text-base"></i>
-                            <span>${t.logCounterRally(label.toUpperCase())}</span>
-                        </button>
-                    `;
-                }
+                const label = getTeamLabel(teamKey);
+                html += `
+                    <button onclick="window.spawnSingleRally('${teamKey.toUpperCase()}')" class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-display font-extrabold text-xs uppercase tracking-wider border border-emerald-300 shadow-lg active:scale-95 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-shield text-base"></i>
+                        <span>${t.logCounterRally(label.toUpperCase())}</span>
+                    </button>
+                `;
             });
 
             clusterContainer.innerHTML = html;
@@ -2526,16 +2522,14 @@
             }
         }
 
-        function speakCallout(teamNum, action = "CALL", count = 1) {
+        function speakCallout(teamNum, action = "CALL") {
             if (!audioEnabled || !('speechSynthesis' in window)) return;
             window.speechSynthesis.cancel();
 
             const codeName = `Team ${teamNum}`;
-            const rallyPhrase = count === 1 ? "1 Rally" : `${count} Rallies`;
-
             const phrase = action === "CANCEL"
-                ? `Cancel ${rallyPhrase} for ${codeName}!`
-                : `${codeName}, Open ${rallyPhrase} Now!`;
+                ? `Cancel Rally for ${codeName}!`
+                : `${codeName}, Open Rally Now!`;
 
             const msg = new SpeechSynthesisUtterance(phrase);
             msg.lang = currentLang === 'auto' ? (navigator.language || 'en-US') : currentLang;
@@ -2827,8 +2821,6 @@
         }
 
         function updateDashboard() {
-            renderOccupantButtons();
-            renderInstantCommandDeck();
             renderCommandDeckLockState();
 
             const feed = document.getElementById('threat-feed');
@@ -3602,12 +3594,11 @@
         window.togglePiPHUD = togglePiPHUD;
         window.requestNotificationPermission = requestNotificationPermission;
         window.clearAllThreats = clearAllThreats;
-        window.setCastleOccupant = setCastleOccupant;
-        window.renderInstantCommandDeck = renderInstantCommandDeck;
         window.toggleCommandDeckLock = toggleCommandDeckLock;
         window.triggerExpelAllAlert = triggerExpelAllAlert;
         window.triggerCastleSwapAlert = triggerCastleSwapAlert;
         window.handleInstantCallout = handleInstantCallout;
+        window.handleIndividualRallyCallout = handleIndividualRallyCallout;
         window.handleSoloCallout = handleSoloCallout;
         window.spawnSingleRally = spawnSingleRally;
         window.undoLastLog = undoLastLog;
