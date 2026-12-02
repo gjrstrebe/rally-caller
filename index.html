@@ -1852,8 +1852,8 @@
             if ('speechSynthesis' in window) {
                 window.speechSynthesis.cancel();
                 const phrase = action === "CANCEL"
-                    ? `Cancel Rally ${rallyNum}! Abort march!`
-                    : `Rally ${rallyNum}, Open Rally Now!`;
+                    ? `Cancel Rally ${rallyNum}!`
+                    : `Rally ${rallyNum}, Open Rally!`;
                 const msg = new SpeechSynthesisUtterance(phrase);
                 msg.lang = currentLang === 'auto' ? (navigator.language || 'en-US') : currentLang;
                 msg.rate = 1.25;
@@ -1909,8 +1909,8 @@
             if ('speechSynthesis' in window) {
                 window.speechSynthesis.cancel();
                 const phrase = speeded
-                    ? "Urgent! Solo Castle immediately with speeds!"
-                    : "Solo Castle, no speed!";
+                    ? "Solo Speeded!"
+                    : "Solo!";
                 const msg = new SpeechSynthesisUtterance(phrase);
                 msg.lang = currentLang === 'auto' ? (navigator.language || 'en-US') : currentLang;
                 msg.rate = 1.25;
@@ -2499,7 +2499,7 @@
             playBeep(750, 0.2);
             if ('speechSynthesis' in window) {
                 window.speechSynthesis.cancel();
-                const msg = new SpeechSynthesisUtterance("Attention! Castle Swap!");
+                const msg = new SpeechSynthesisUtterance("Castle Swap!");
                 msg.lang = currentLang === 'auto' ? (navigator.language || 'en-US') : currentLang;
                 msg.rate = 1.25;
                 window.speechSynthesis.speak(msg);
@@ -2514,7 +2514,7 @@
                 playBeep(1200, 0.3);
                 if ('speechSynthesis' in window) {
                     window.speechSynthesis.cancel();
-                    const msg = new SpeechSynthesisUtterance("Expel all troops from Castle now!");
+                    const msg = new SpeechSynthesisUtterance("Expel all troops!");
                     msg.lang = currentLang === 'auto' ? (navigator.language || 'en-US') : currentLang;
                     msg.rate = 1.25;
                     window.speechSynthesis.speak(msg);
@@ -2528,8 +2528,8 @@
 
             const codeName = `Team ${teamNum}`;
             const phrase = action === "CANCEL"
-                ? `Cancel Rally for ${codeName}!`
-                : `${codeName}, Open Rally Now!`;
+                ? `Cancel ${codeName}!`
+                : `${codeName}, Open Rally!`;
 
             const msg = new SpeechSynthesisUtterance(phrase);
             msg.lang = currentLang === 'auto' ? (navigator.language || 'en-US') : currentLang;
