@@ -527,9 +527,9 @@
         </div>
     </div> <!-- END TAB 2: VIEW-CUSTOM-SYNC -->
 
-    <!-- OFFSCREEN PIP CANVAS & VIDEO STREAM ELEMENTS (VISIBLE 2PX VIEWPORT ANCHOR FOR WEBKIT BACKGROUND STABILITY) -->
-    <canvas id="pip-canvas" width="640" height="240" class="fixed bottom-0 right-0 w-[2px] h-[2px] opacity-[0.01] pointer-events-none -z-10"></canvas>
-    <video id="pip-video" width="640" height="240" class="fixed bottom-0 right-0 w-[2px] h-[2px] opacity-[0.01] pointer-events-none -z-10" playsinline webkit-playsinline muted></video>
+    <!-- OFFSCREEN PIP CANVAS & VIDEO STREAM ELEMENTS (VISIBLE 16PX VIEWPORT ANCHOR FOR WEBKIT BACKGROUND STABILITY) -->
+    <canvas id="pip-canvas" width="640" height="240" class="fixed bottom-0 right-0 w-4 h-4 opacity-[0.01] pointer-events-none -z-10"></canvas>
+    <video id="pip-video" width="640" height="240" class="fixed bottom-0 right-0 w-4 h-4 opacity-[0.01] pointer-events-none -z-10" playsinline webkit-playsinline muted autoplay></video>
 
     <!-- IN-APP COMMANDER PIN MODAL -->
     <div id="passcode-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
@@ -2250,29 +2250,24 @@
                     track.requestFrame();
                 }
             }
+            if (video.paused) {
+                video.play().catch(() => {});
+            }
             if (!pipRenderInterval) {
                 pipRenderInterval = setInterval(renderPiPCanvas, 500);
             }
         }
 
-        function startPiPWithPaintedFrame(video) {
+        function launchPiPNow(video) {
             renderPiPCanvas();
-            requestAnimationFrame(() => {
-                renderPiPCanvas();
-                const launchAfterReady = () => {
-                    const p = video.play();
-                    if (p && typeof p.then === 'function') {
-                        p.then(() => enterPiPMode(video)).catch(() => enterPiPMode(video));
-                    } else {
-                        enterPiPMode(video);
-                    }
-                };
-                if (video.readyState >= 2) {
-                    launchAfterReady();
-                } else {
-                    video.addEventListener('loadeddata', launchAfterReady, { once: true });
+            if (video.paused) {
+                const p = video.play();
+                if (p && typeof p.then === 'function') {
+                    p.then(() => enterPiPMode(video)).catch(() => enterPiPMode(video));
+                    return;
                 }
-            });
+            }
+            enterPiPMode(video);
         }
 
         initPiPCanvasStream();
@@ -2342,7 +2337,7 @@
                 return;
             }
 
-            startPiPWithPaintedFrame(video);
+            launchPiPNow(video);
         }
 
         const pipVideoEl = document.getElementById('pip-video');
@@ -2377,7 +2372,7 @@
             if (pipRenderInterval) clearInterval(pipRenderInterval);
             pipRenderInterval = setInterval(renderPiPCanvas, 100);
 
-            startPiPWithPaintedFrame(video);
+            launchPiPNow(video);
         }
 
         function toggleCommandDeckLock() {
