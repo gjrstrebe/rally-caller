@@ -527,9 +527,9 @@
         </div>
     </div> <!-- END TAB 2: VIEW-CUSTOM-SYNC -->
 
-    <!-- OFFSCREEN PIP CANVAS & VIDEO STREAM ELEMENTS -->
-    <canvas id="pip-canvas" width="640" height="240" class="hidden"></canvas>
-    <video id="pip-video" width="640" height="240" class="fixed -left-[9999px] top-0 w-1 h-1 opacity-0 pointer-events-none" playsinline webkit-playsinline muted></video>
+    <!-- OFFSCREEN PIP CANVAS & VIDEO STREAM ELEMENTS (VISIBLE 2PX VIEWPORT ANCHOR FOR WEBKIT BACKGROUND STABILITY) -->
+    <canvas id="pip-canvas" width="640" height="240" class="fixed bottom-0 right-0 w-[2px] h-[2px] opacity-[0.01] pointer-events-none -z-10"></canvas>
+    <video id="pip-video" width="640" height="240" class="fixed bottom-0 right-0 w-[2px] h-[2px] opacity-[0.01] pointer-events-none -z-10" playsinline webkit-playsinline muted></video>
 
     <!-- IN-APP COMMANDER PIN MODAL -->
     <div id="passcode-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
@@ -987,7 +987,7 @@
                 noRalliesMsg: "暂无进攻或反击集结记录",
                 noRalliesSub: "请点击上方按钮记录敌军或我方集结。",
                 enemyRally: "敌军集结",
-                counterRally: (team) => `${team} 反攻集结`,
+                counterRally: (team) => `记录 ${team} 集结`,
                 prepWindow: "集结准备倒计时",
                 marchWindow: "行军时间倒计时",
                 targetImpact: "预计抵达城堡时间:",
@@ -1366,6 +1366,7 @@
         // PiP HUD Live State
         let pipRenderInterval = null;
         let activePipCustomTriggerId = null;
+        let pipHeartbeatToggle = false;
         let activePipAlert = {
             active: false,
             action: '',
@@ -2104,9 +2105,16 @@
             const w = canvas.width;
             const h = canvas.height;
             const now = Date.now();
+            const fontDisplay = '"Chakra Petch", "PingFang TC", "Microsoft JhengHei", sans-serif';
+            const fontBody = '"Inter", "PingFang TC", "Microsoft JhengHei", sans-serif';
+            pipHeartbeatToggle = !pipHeartbeatToggle;
 
             ctx.fillStyle = activePipAlert.active ? activePipAlert.bgColor : '#090d16';
             ctx.fillRect(0, 0, w, h);
+
+            // Subtle 1px pixel heartbeat ensures iOS/WebKit keeps pushing stream frames when backgrounded
+            ctx.fillStyle = pipHeartbeatToggle ? '#0b101b' : '#090d16';
+            ctx.fillRect(w - 2, h - 2, 2, 2);
 
             const pulseOn = Math.floor(now / 250) % 2 === 0;
             ctx.lineWidth = activePipAlert.active ? (pulseOn ? 10 : 5) : 4;
@@ -2116,12 +2124,12 @@
             ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
             ctx.fillRect(10, 10, w - 20, 44);
 
-            ctx.font = '800 18px "Chakra Petch", sans-serif';
+            ctx.font = `800 18px ${fontDisplay}`;
             ctx.fillStyle = '#fbbf24';
             ctx.textAlign = 'left';
             ctx.fillText(activeRoomSlug ? `HUD • ${activeRoomSlug}` : 'SVS TACTICAL HUD', 24, 39);
 
-            ctx.font = '700 15px "Inter", sans-serif';
+            ctx.font = `700 15px ${fontBody}`;
             ctx.textAlign = 'right';
             ctx.fillStyle = '#38bdf8';
             ctx.fillText('LIVE RADAR', w - 24, 38);
@@ -2132,11 +2140,11 @@
 
             if (activePipAlert.active) {
                 ctx.textAlign = 'center';
-                ctx.font = '800 32px "Chakra Petch", sans-serif';
+                ctx.font = `800 32px ${fontDisplay}`;
                 ctx.fillStyle = activePipAlert.textColor;
                 ctx.fillText(activePipAlert.text, w / 2, 132);
 
-                ctx.font = '700 18px "Inter", sans-serif';
+                ctx.font = `700 18px ${fontBody}`;
                 ctx.fillStyle = '#ffffff';
                 ctx.fillText(activePipAlert.subtext, w / 2, 178);
             } else if (targetCustomTrig) {
@@ -2168,7 +2176,7 @@
                 }
 
                 ctx.textAlign = 'center';
-                ctx.font = '800 22px "Chakra Petch", sans-serif';
+                ctx.font = `800 22px ${fontDisplay}`;
                 ctx.fillStyle = '#e2e8f0';
                 ctx.fillText(targetCustomTrig.title.toUpperCase().slice(0, 30), w / 2, 88);
 
@@ -2176,7 +2184,7 @@
                 ctx.fillStyle = mainColor;
                 ctx.fillText(timerDisplay, w / 2, 152);
 
-                ctx.font = '700 16px "Inter", sans-serif';
+                ctx.font = `700 16px ${fontBody}`;
                 ctx.fillStyle = mainColor;
                 ctx.fillText(statusLine, w / 2, 186);
 
@@ -2203,11 +2211,11 @@
                     const phaseTag = prepSec > 0 ? `PREP ${formatTime(prepSec)}` : 'MARCHING';
 
                     ctx.textAlign = 'left';
-                    ctx.font = '800 22px "Chakra Petch", sans-serif';
+                    ctx.font = `800 22px ${fontDisplay}`;
                     ctx.fillStyle = isEnemy ? '#f87171' : '#34d399';
                     ctx.fillText(`#${idx + 1} ${label}`, 24, yPos);
 
-                    ctx.font = '600 14px "Inter", sans-serif';
+                    ctx.font = `600 14px ${fontBody}`;
                     ctx.fillStyle = '#94a3b8';
                     ctx.fillText(phaseTag, 24, yPos + 22);
 
@@ -2218,11 +2226,11 @@
                 });
             } else {
                 ctx.textAlign = 'center';
-                ctx.font = '700 21px "Chakra Petch", sans-serif';
+                ctx.font = `700 21px ${fontDisplay}`;
                 ctx.fillStyle = '#94a3b8';
                 ctx.fillText('LIVE RADAR & SYNC MONITOR ACTIVE', w / 2, 126);
 
-                ctx.font = '500 15px "Inter", sans-serif';
+                ctx.font = `500 15px ${fontBody}`;
                 ctx.fillStyle = '#64748b';
                 ctx.fillText('Awaiting shot caller orders from either tab...', w / 2, 162);
             }
@@ -2235,11 +2243,36 @@
 
             renderPiPCanvas();
             if (!video.srcObject && typeof canvas.captureStream === 'function') {
-                video.srcObject = canvas.captureStream(15);
+                const stream = canvas.captureStream(15);
+                video.srcObject = stream;
+                const track = stream.getVideoTracks()[0];
+                if (track && typeof track.requestFrame === 'function') {
+                    track.requestFrame();
+                }
             }
             if (!pipRenderInterval) {
                 pipRenderInterval = setInterval(renderPiPCanvas, 500);
             }
+        }
+
+        function startPiPWithPaintedFrame(video) {
+            renderPiPCanvas();
+            requestAnimationFrame(() => {
+                renderPiPCanvas();
+                const launchAfterReady = () => {
+                    const p = video.play();
+                    if (p && typeof p.then === 'function') {
+                        p.then(() => enterPiPMode(video)).catch(() => enterPiPMode(video));
+                    } else {
+                        enterPiPMode(video);
+                    }
+                };
+                if (video.readyState >= 2) {
+                    launchAfterReady();
+                } else {
+                    video.addEventListener('loadeddata', launchAfterReady, { once: true });
+                }
+            });
         }
 
         initPiPCanvasStream();
@@ -2309,18 +2342,7 @@
                 return;
             }
 
-            if (video.paused || video.readyState < 2) {
-                const playPromise = video.play();
-                if (playPromise && typeof playPromise.then === 'function') {
-                    playPromise
-                        .then(() => enterPiPMode(video))
-                        .catch(() => enterPiPMode(video));
-                } else {
-                    enterPiPMode(video);
-                }
-            } else {
-                enterPiPMode(video);
-            }
+            startPiPWithPaintedFrame(video);
         }
 
         const pipVideoEl = document.getElementById('pip-video');
@@ -2355,16 +2377,7 @@
             if (pipRenderInterval) clearInterval(pipRenderInterval);
             pipRenderInterval = setInterval(renderPiPCanvas, 100);
 
-            if (video.paused || video.readyState < 2) {
-                const p = video.play();
-                if (p && typeof p.then === 'function') {
-                    p.then(() => enterPiPMode(video)).catch(() => enterPiPMode(video));
-                } else {
-                    enterPiPMode(video);
-                }
-            } else {
-                enterPiPMode(video);
-            }
+            startPiPWithPaintedFrame(video);
         }
 
         function toggleCommandDeckLock() {
