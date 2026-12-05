@@ -250,7 +250,7 @@
                     </div>
                 </div>
 
-                <!-- NEW SECTION: 9 INDIVIDUAL RALLIES & CORRESPONDING CANCEL BUTTONS -->
+                <!-- 9 INDIVIDUAL RALLIES & CORRESPONDING CANCEL BUTTONS -->
                 <div class="pt-2.5 border-t border-slate-800/80 flex flex-col gap-2">
                     <div class="flex items-center justify-between">
                         <span class="text-[11px] font-display font-extrabold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
@@ -1340,7 +1340,7 @@
         }
 
         // --- CONSOLIDATED COMMANDER PIN & SESSION STATE ---
-        const COMMANDER_PIN = 'WOS4336TD';
+        const COMMANDER_PIN = 'WOS4336B';
 
         let isCommanderUnlocked = sessionStorage.getItem('svs_commander_unlocked') === 'true';
         // Retained silently in Firestore document payload to satisfy Firestore rules (`hasAll(['castleOccupant'])`)
@@ -1367,6 +1367,7 @@
         let pipRenderInterval = null;
         let activePipCustomTriggerId = null;
         let pipHeartbeatToggle = false;
+        let lastPipCallSummary = '';
         let activePipAlert = {
             active: false,
             action: '',
@@ -1578,6 +1579,12 @@
             if (unsubRoster) { unsubRoster(); unsubRoster = null; }
 
             const currentRoomIdSnapshot = activeFirestoreRoomId;
+            const joinGraceFloor = Date.now() - 5000;
+            lastHandledInstantTime = Math.max(lastHandledInstantTime, joinGraceFloor);
+            lastHandledIndividualTime = Math.max(lastHandledIndividualTime, joinGraceFloor);
+            lastHandledSoloTime = Math.max(lastHandledSoloTime, joinGraceFloor);
+            lastHandledExpelTime = Math.max(lastHandledExpelTime, joinGraceFloor);
+            lastHandledSwapTime = Math.max(lastHandledSwapTime, joinGraceFloor);
 
             try {
                 // 1. Room Session Document Listener
@@ -1601,12 +1608,12 @@
                         castleOccupant = data.castleOccupant;
                     }
 
-                    // Room-scoped Team Instant Callout
+                    // Room-scoped Team Instant Callout (60s window prevents cross-region clock skew drops)
                     if (data.instantCallout && data.instantCallout.timestamp) {
                         const eventTime = data.instantCallout.timestamp;
                         const isSelfTrigger = (eventTime === lastPlayedCalloutTimestamp);
                         const isNewEvent = (eventTime > lastHandledInstantTime);
-                        const isFresh = (Date.now() - eventTime < 10000);
+                        const isFresh = (Math.abs(Date.now() - eventTime) < 60000);
 
                         if (isNewEvent && isFresh) {
                             lastHandledInstantTime = eventTime;
@@ -1625,7 +1632,7 @@
                         const eventTime = data.individualCallout.timestamp;
                         const isSelfTrigger = (eventTime === lastPlayedIndividualTimestamp);
                         const isNewEvent = (eventTime > lastHandledIndividualTime);
-                        const isFresh = (Date.now() - eventTime < 10000);
+                        const isFresh = (Math.abs(Date.now() - eventTime) < 60000);
 
                         if (isNewEvent && isFresh) {
                             lastHandledIndividualTime = eventTime;
@@ -1644,7 +1651,7 @@
                         const eventTime = data.soloCallout.timestamp;
                         const isSelfTrigger = (eventTime === lastPlayedSoloTimestamp);
                         const isNewEvent = (eventTime > lastHandledSoloTime);
-                        const isFresh = (Date.now() - eventTime < 10000);
+                        const isFresh = (Math.abs(Date.now() - eventTime) < 60000);
 
                         if (isNewEvent && isFresh) {
                             lastHandledSoloTime = eventTime;
@@ -1660,7 +1667,7 @@
                     if (data.expelAlert && data.expelAlert.timestamp) {
                         const eventTime = data.expelAlert.timestamp;
                         const isNewEvent = (eventTime > lastHandledExpelTime);
-                        const isFresh = (Date.now() - eventTime < 10000);
+                        const isFresh = (Math.abs(Date.now() - eventTime) < 60000);
 
                         if (isNewEvent && isFresh) {
                             lastHandledExpelTime = eventTime;
@@ -1673,7 +1680,7 @@
                         const eventTime = data.swapAlert.timestamp;
                         const isSelfTrigger = (eventTime === lastPlayedSwapTimestamp);
                         const isNewEvent = (eventTime > lastHandledSwapTime);
-                        const isFresh = (Date.now() - eventTime < 10000);
+                        const isFresh = (Math.abs(Date.now() - eventTime) < 60000);
 
                         if (isNewEvent && isFresh) {
                             lastHandledSwapTime = eventTime;
@@ -1688,15 +1695,7 @@
                     if (data.customSyncState) {
                         const cs = data.customSyncState;
                         if (Array.isArray(cs.slots) && cs.slots.length > 0) {
-                            const isLegacyDefault = cs.slots.length === 3 &&
-                                cs.slots[0]?.title === 'Softener Solo 1' &&
-                                cs.slots[1]?.title === 'Softener Solo 2';
-                            if (isLegacyDefault) {
-                                customSlots = getDefaultCustomSlots();
-                                persistCustomSyncState();
-                            } else {
-                                customSlots = cs.slots;
-                            }
+                            customSlots = cs.slots;
                         } else {
                             customSlots = getDefaultCustomSlots();
                         }
@@ -2056,6 +2055,7 @@
                 };
             }
 
+            lastPipCallSummary = activePipAlert.text;
             renderPiPCanvas();
             sendSystemNotification(notifyTitle, notifyBody);
 
@@ -2064,7 +2064,7 @@
                 ticker.classList.add('hidden');
                 activePipAlert.active = false;
                 renderPiPCanvas();
-            }, 4500);
+            }, 8000);
         }
 
         function triggerVisualFlashOverlay(teamKey, action = "CALL") {
@@ -2095,7 +2095,8 @@
         function getNextActiveCustomTrigger(now) {
             const list = Object.values(customTriggers).sort((a, b) => a.triggerMs - b.triggerMs);
             if (list.length === 0) return null;
-            return list.find(t => (t.triggerMs - now) > -4000) || list[list.length - 1];
+            // Only surface an unpinned sync trigger while actively counting down or within 4s after GO!
+            return list.find(t => (t.triggerMs - now) > -4000) || null;
         }
 
         function renderPiPCanvas() {
@@ -2127,16 +2128,25 @@
             ctx.font = `800 18px ${fontDisplay}`;
             ctx.fillStyle = '#fbbf24';
             ctx.textAlign = 'left';
-            ctx.fillText(activeRoomSlug ? `HUD • ${activeRoomSlug}` : 'SVS TACTICAL HUD', 24, 39);
+            ctx.fillText(activeRoomSlug ? `HUD • ${activeRoomSlug}` : 'SVS CASTLE HUD', 24, 39);
+
+            // Show sync timer only when explicitly pinned via Pop-Out PiP or while on Tab 2 with a live countdown
+            let targetCustomTrig = null;
+            if (activePipCustomTriggerId && customTriggers[activePipCustomTriggerId]) {
+                const pinned = customTriggers[activePipCustomTriggerId];
+                if ((pinned.triggerMs - now) > -4000) {
+                    targetCustomTrig = pinned;
+                } else {
+                    activePipCustomTriggerId = null;
+                }
+            } else if (activeMainTab === 'custom') {
+                targetCustomTrig = getNextActiveCustomTrigger(now);
+            }
 
             ctx.font = `700 15px ${fontBody}`;
             ctx.textAlign = 'right';
-            ctx.fillStyle = '#38bdf8';
-            ctx.fillText('LIVE RADAR', w - 24, 38);
-
-            const targetCustomTrig = (activePipCustomTriggerId && customTriggers[activePipCustomTriggerId])
-                ? customTriggers[activePipCustomTriggerId]
-                : getNextActiveCustomTrigger(now);
+            ctx.fillStyle = targetCustomTrig ? '#a78bfa' : '#38bdf8';
+            ctx.fillText(targetCustomTrig ? 'SYNC TIMER' : 'LIVE RADAR', w - 24, 38);
 
             if (activePipAlert.active) {
                 ctx.textAlign = 'center';
@@ -2165,14 +2175,10 @@
                         statusLine = 'PREP IN-GAME: HOVER DEPLOY';
                         mainColor = '#fbbf24';
                     }
-                } else if (diff > -4000) {
+                } else {
                     timerDisplay = 'GO!';
                     statusLine = '⚡ LAUNCH MARCH NOW! ⚡';
                     mainColor = '#34d399';
-                } else {
-                    timerDisplay = '00:00.0';
-                    statusLine = 'MARCH IN FLIGHT';
-                    mainColor = '#94a3b8';
                 }
 
                 ctx.textAlign = 'center';
@@ -2226,20 +2232,30 @@
                 });
             } else {
                 ctx.textAlign = 'center';
-                ctx.font = `700 21px ${fontDisplay}`;
-                ctx.fillStyle = '#94a3b8';
-                ctx.fillText('LIVE RADAR & SYNC MONITOR ACTIVE', w / 2, 126);
+                ctx.font = `800 26px ${fontDisplay}`;
+                ctx.fillStyle = '#e2e8f0';
+                ctx.fillText('CASTLE RADAR READY', w / 2, 128);
 
-                ctx.font = `500 15px ${fontBody}`;
-                ctx.fillStyle = '#64748b';
-                ctx.fillText('Awaiting shot caller orders from either tab...', w / 2, 162);
+                ctx.font = `600 16px ${fontBody}`;
+                ctx.fillStyle = lastPipCallSummary ? '#fbbf24' : '#64748b';
+                ctx.fillText(lastPipCallSummary ? `Last: ${lastPipCallSummary}` : 'Awaiting Orders...', w / 2, 166);
+            }
+
+            // Force backgrounded browser video tracks to push updated canvas frame into PiP
+            const pipVideo = document.getElementById('pip-video');
+            const stream = pipVideo && pipVideo.srcObject;
+            if (stream && typeof stream.getVideoTracks === 'function') {
+                const track = stream.getVideoTracks()[0];
+                if (track && typeof track.requestFrame === 'function') {
+                    try { track.requestFrame(); } catch (e) {}
+                }
             }
         }
 
         function initPiPCanvasStream() {
-            const video = document.getElementById('pip-video');
             const canvas = document.getElementById('pip-canvas');
-            if (!video || !canvas) return;
+            const video = document.getElementById('pip-video');
+            if (!canvas || !video) return;
 
             renderPiPCanvas();
             if (!video.srcObject && typeof canvas.captureStream === 'function') {
@@ -2247,14 +2263,28 @@
                 video.srcObject = stream;
                 const track = stream.getVideoTracks()[0];
                 if (track && typeof track.requestFrame === 'function') {
-                    track.requestFrame();
+                    try { track.requestFrame(); } catch (e) {}
                 }
-            }
-            if (video.paused) {
                 video.play().catch(() => {});
             }
             if (!pipRenderInterval) {
                 pipRenderInterval = setInterval(renderPiPCanvas, 500);
+            }
+        }
+
+        function enterPiPMode(video) {
+            if (typeof video.requestPictureInPicture === 'function') {
+                video.requestPictureInPicture().catch(() => {
+                    showAppToast("PiP blocked by browser or iframe sandbox. Open in a direct browser tab or GitHub Pages.", true);
+                });
+            } else if (typeof video.webkitSetPresentationMode === 'function') {
+                try {
+                    video.webkitSetPresentationMode('picture-in-picture');
+                } catch (e) {
+                    showAppToast("iOS Safari PiP could not be started.", true);
+                }
+            } else {
+                showAppToast("Picture-in-Picture is not supported on this browser.", true);
             }
         }
 
@@ -2264,76 +2294,47 @@
                 const p = video.play();
                 if (p && typeof p.then === 'function') {
                     p.then(() => enterPiPMode(video)).catch(() => enterPiPMode(video));
-                    return;
+                } else {
+                    enterPiPMode(video);
                 }
-            }
-            enterPiPMode(video);
-        }
-
-        initPiPCanvasStream();
-
-        function setPiPButtonState(active) {
-            const pipBtn = document.getElementById('pip-btn');
-            const pipStatus = document.getElementById('ui-pip-status');
-            if (!pipBtn || !pipStatus) return;
-
-            if (active) {
-                if (pipRenderInterval) clearInterval(pipRenderInterval);
-                pipRenderInterval = setInterval(renderPiPCanvas, 100);
-                pipBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-950/60 text-sky-300 border border-sky-400 transition flex items-center gap-1.5 whitespace-nowrap';
-                pipStatus.innerText = 'PiP Active';
             } else {
-                pipBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-sky-400 border border-sky-500/40 transition flex items-center gap-1.5 whitespace-nowrap';
-                pipStatus.innerText = 'PiP HUD';
-            }
-        }
-
-        function enterPiPMode(video) {
-            const supportsWebKitPiP = typeof video.webkitSupportsPresentationMode === 'function' &&
-                                      video.webkitSupportsPresentationMode('picture-in-picture');
-
-            if (supportsWebKitPiP) {
-                try {
-                    video.webkitSetPresentationMode('picture-in-picture');
-                    setPiPButtonState(true);
-                } catch (err) {
-                    showAppToast("Open the live GitHub Pages URL directly in Safari/Chrome to launch PiP.", true);
-                }
-            } else if (typeof video.requestPictureInPicture === 'function') {
-                video.requestPictureInPicture()
-                    .then(() => setPiPButtonState(true))
-                    .catch(() => {
-                        showAppToast("Open the live GitHub Pages URL directly in Safari/Chrome to launch PiP.", true);
-                    });
-            } else {
-                showAppToast("Picture-in-Picture is not supported in this browser.", true);
+                enterPiPMode(video);
             }
         }
 
         function togglePiPHUD() {
             const video = document.getElementById('pip-video');
-            const canvas = document.getElementById('pip-canvas');
-            if (!video || !canvas) return;
+            if (!video) return;
 
             initPiPCanvasStream();
+            activePipCustomTriggerId = null;
             renderPiPCanvas();
 
-            if (audioCtx && audioCtx.state === 'suspended') {
-                audioCtx.resume().catch(() => {});
-            }
-            startBackgroundAudioKeeper();
-            if ('speechSynthesis' in window) {
-                const silentPing = new SpeechSynthesisUtterance('');
-                silentPing.volume = 0;
-                window.speechSynthesis.speak(silentPing);
-            }
-
-            if (document.pictureInPictureElement) {
+            if (document.pictureInPictureElement === video) {
                 document.exitPictureInPicture().catch(() => {});
                 return;
             }
-            if (video.webkitPresentationMode === 'picture-in-picture') {
-                video.webkitSetPresentationMode('inline');
+            if (typeof video.webkitPresentationMode === 'string' && video.webkitPresentationMode === 'picture-in-picture') {
+                try { video.webkitSetPresentationMode('inline'); } catch (e) {}
+                return;
+            }
+
+            launchPiPNow(video);
+        }
+
+        function launchCustomPipTimer(triggerId) {
+            const video = document.getElementById('pip-video');
+            if (!video) return;
+
+            initPiPCanvasStream();
+            activePipCustomTriggerId = triggerId;
+            renderPiPCanvas();
+
+            if (pipRenderInterval) clearInterval(pipRenderInterval);
+            pipRenderInterval = setInterval(renderPiPCanvas, 100);
+
+            if (document.pictureInPictureElement === video) {
+                showAppToast("PiP HUD pinned to selected player trigger!");
                 return;
             }
 
@@ -2342,161 +2343,140 @@
 
         const pipVideoEl = document.getElementById('pip-video');
         if (pipVideoEl) {
+            pipVideoEl.addEventListener('enterpictureinpicture', () => {
+                const btn = document.getElementById('pip-btn');
+                const lbl = document.getElementById('ui-pip-status');
+                if (btn) btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950 border border-sky-300 shadow transition flex items-center gap-1.5 whitespace-nowrap';
+                if (lbl) lbl.innerText = 'PiP Active';
+                if (pipRenderInterval) clearInterval(pipRenderInterval);
+                pipRenderInterval = setInterval(renderPiPCanvas, 100);
+            });
             pipVideoEl.addEventListener('leavepictureinpicture', () => {
+                const btn = document.getElementById('pip-btn');
+                const lbl = document.getElementById('ui-pip-status');
+                if (btn) btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-sky-400 border border-sky-500/40 transition flex items-center gap-1.5 whitespace-nowrap';
+                if (lbl) lbl.innerText = 'PiP HUD';
                 activePipCustomTriggerId = null;
-                setPiPButtonState(false);
-            });
-            pipVideoEl.addEventListener('webkitpresentationmodechanged', () => {
-                if (pipVideoEl.webkitPresentationMode === 'picture-in-picture') {
-                    setPiPButtonState(true);
-                } else {
-                    activePipCustomTriggerId = null;
-                    setPiPButtonState(false);
-                }
+                if (pipRenderInterval) clearInterval(pipRenderInterval);
+                pipRenderInterval = setInterval(renderPiPCanvas, 500);
             });
         }
 
-        function launchCustomPipTimer(slotId) {
-            activePipCustomTriggerId = slotId;
-            const video = document.getElementById('pip-video');
-            if (!video) return;
-
-            initPiPCanvasStream();
-            renderPiPCanvas();
-
-            if (audioCtx && audioCtx.state === 'suspended') {
-                audioCtx.resume().catch(() => {});
-            }
-            startBackgroundAudioKeeper();
-
-            if (pipRenderInterval) clearInterval(pipRenderInterval);
-            pipRenderInterval = setInterval(renderPiPCanvas, 100);
-
-            launchPiPNow(video);
-        }
-
+        // --- COMMAND DECK LOCK, ACTION CLUSTER & BROADCAST HELPERS ---
         function toggleCommandDeckLock() {
             if (isCommanderUnlocked) {
                 setCommanderSessionUnlocked(false);
-                showAppToast("Command Deck & Commander session locked");
+                showAppToast("Command Deck locked");
             } else {
-                requireCommanderPin("unlock Instant Command Deck", () => {
-                    if (audioCtx && audioCtx.state === 'suspended') {
-                        audioCtx.resume().catch(() => {});
-                    }
-                    if ('speechSynthesis' in window) {
-                        const silentPing = new SpeechSynthesisUtterance('');
-                        silentPing.volume = 0;
-                        window.speechSynthesis.speak(silentPing);
-                    }
-                    showAppToast("Command Deck Unlocked");
+                requireCommanderPin("unlock the Instant Command Deck", () => {
+                    showAppToast("Instant Command Deck unlocked!");
                 });
             }
         }
 
         function renderCommandDeckLockState() {
             const drawer = document.getElementById('command-deck-drawer');
-            const icon = document.getElementById('deck-lock-icon');
-            const label = document.getElementById('deck-lock-label');
-            const btn = document.getElementById('deck-lock-btn');
+            const lockBtn = document.getElementById('deck-lock-btn');
+            const lockIcon = document.getElementById('deck-lock-icon');
+            const lockLabel = document.getElementById('deck-lock-label');
             const t = getActiveTranslation();
 
-            if (!drawer || !icon || !label || !btn) return;
+            if (!drawer || !lockBtn || !lockIcon || !lockLabel) return;
 
             if (isCommanderUnlocked) {
-                drawer.classList.remove('hidden');
-                setTimeout(() => {
-                    drawer.classList.remove('max-h-0', 'opacity-0');
-                    drawer.classList.add('max-h-[54rem]', 'opacity-100');
-                }, 10);
-                icon.className = 'fa-solid fa-lock-open text-xs text-emerald-400';
-                label.innerText = t.lockDeck;
-                btn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-emerald-500/30 transition flex items-center gap-1.5';
+                drawer.classList.remove('hidden', 'max-h-0', 'opacity-0');
+                drawer.classList.add('max-h-[54rem]', 'opacity-100');
+                lockBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-950/60 hover:bg-emerald-900/70 text-emerald-300 border border-emerald-500/40 transition flex items-center gap-1.5';
+                lockIcon.className = 'fa-solid fa-lock-open text-xs text-emerald-400';
+                lockLabel.innerText = t.lockDeck;
             } else {
                 drawer.classList.remove('max-h-[54rem]', 'opacity-100');
-                drawer.classList.add('max-h-0', 'opacity-0');
-                setTimeout(() => {
-                    drawer.classList.add('hidden');
-                }, 300);
-                icon.className = 'fa-solid fa-lock text-xs text-amber-400';
-                label.innerText = t.unlockCommands;
-                btn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/30 transition flex items-center gap-1.5';
+                drawer.classList.add('max-h-0', 'opacity-0', 'hidden');
+                lockBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/30 transition flex items-center gap-1.5';
+                lockIcon.className = 'fa-solid fa-lock text-xs text-amber-400';
+                lockLabel.innerText = t.unlockCommands;
             }
-        }
-
-        function playTeamAudioProfile(teamKey, action = "CALL") {
-            if (!audioEnabled) return;
-
-            if (action === "CANCEL") {
-                playBeep(440, 0.15);
-                setTimeout(() => playBeep(330, 0.25), 150);
-            } else {
-                playBeep(980, 0.25);
-            }
-
-            const teamNum = teamKey === 'team1' ? 1 : teamKey === 'team2' ? 2 : 3;
-            speakCallout(teamNum, action);
         }
 
         function renderActionCluster() {
-            const clusterContainer = document.getElementById('action-cluster-bar');
-            if (!clusterContainer) return;
+            const bar = document.getElementById('action-cluster-bar');
+            if (!bar) return;
             const t = getActiveTranslation();
 
-            let html = `
-                <button onclick="window.spawnSingleRally('ENEMY')" class="py-3 px-4 rounded-xl bg-red-600 hover:bg-red-500 text-white font-display font-extrabold text-xs uppercase tracking-wider border border-red-400 shadow-lg active:scale-95 transition flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-skull text-base"></i>
+            bar.innerHTML = `
+                <button onclick="window.spawnSingleRally('ENEMY')" class="py-3 px-3.5 rounded-xl bg-red-600/20 hover:bg-red-600/30 text-red-300 font-display font-extrabold text-xs uppercase tracking-wider border border-red-500/40 shadow transition active:scale-95 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-skull text-red-400"></i>
                     <span>${t.logEnemyRally}</span>
                 </button>
+                <button onclick="window.spawnSingleRally('TEAM1')" class="py-3 px-3.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 font-display font-extrabold text-xs uppercase tracking-wider border border-emerald-500/40 shadow transition active:scale-95 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-shield text-emerald-400"></i>
+                    <span>${t.logCounterRally('TEAM 1')}</span>
+                </button>
+                <button onclick="window.spawnSingleRally('TEAM2')" class="py-3 px-3.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 font-display font-extrabold text-xs uppercase tracking-wider border border-emerald-500/40 shadow transition active:scale-95 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-shield text-emerald-400"></i>
+                    <span>${t.logCounterRally('TEAM 2')}</span>
+                </button>
+                <button onclick="window.spawnSingleRally('TEAM3')" class="py-3 px-3.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 font-display font-extrabold text-xs uppercase tracking-wider border border-emerald-500/40 shadow transition active:scale-95 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-shield text-emerald-400"></i>
+                    <span>${t.logCounterRally('TEAM 3')}</span>
+                </button>
             `;
-
-            ['team1', 'team2', 'team3'].forEach(teamKey => {
-                const label = getTeamLabel(teamKey);
-                html += `
-                    <button onclick="window.spawnSingleRally('${teamKey.toUpperCase()}')" class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-display font-extrabold text-xs uppercase tracking-wider border border-emerald-300 shadow-lg active:scale-95 transition flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-shield text-base"></i>
-                        <span>${t.logCounterRally(label.toUpperCase())}</span>
-                    </button>
-                `;
-            });
-
-            clusterContainer.innerHTML = html;
         }
 
-        // Commander-Gated Expel All
         function triggerExpelAllAlert() {
-            requireCommanderPin("broadcast NOTIFY: EXPEL ALL", () => {
-                const alertTime = Date.now();
-                lastPlayedExpelTimestamp = alertTime;
-                lastHandledExpelTime = alertTime;
+            requireCommanderPin("broadcast EXPEL ALL to the room", async () => {
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    try { await audioCtx.resume(); } catch (e) {}
+                }
+                const now = Date.now();
+                lastPlayedExpelTimestamp = now;
+                lastHandledExpelTime = now;
 
                 renderExpelOverlay(true);
 
                 if (currentUser) {
-                    updateDoc(sessionDocRef, { 
-                        expelAlert: { active: true, timestamp: alertTime } 
+                    updateDoc(sessionDocRef, {
+                        expelAlert: { active: true, timestamp: now }
                     }).catch(() => {});
                 }
             });
         }
 
-        // Commander-Gated Castle Swap
+        function renderExpelOverlay(shouldSpeak = true) {
+            triggerGlobalTickerAlert(null, 'EXPEL');
+            triggerHeaderAlertPulse();
+
+            if (shouldSpeak && audioEnabled) {
+                playBeep(880, 0.15);
+                setTimeout(() => playBeep(660, 0.15), 160);
+                setTimeout(() => playBeep(880, 0.25), 320);
+
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    const msg = new SpeechSynthesisUtterance("Expel all troops!");
+                    msg.lang = currentLang === 'auto' ? (navigator.language || 'en-US') : currentLang;
+                    msg.rate = 1.25;
+                    window.speechSynthesis.speak(msg);
+                }
+            }
+        }
+
         function triggerCastleSwapAlert() {
-            requireCommanderPin("broadcast CASTLE SWAP", async () => {
+            requireCommanderPin("broadcast CASTLE SWAP to the room", async () => {
                 if (audioCtx && audioCtx.state === 'suspended') {
                     try { await audioCtx.resume(); } catch (e) {}
                 }
-
-                const alertTime = Date.now();
-                lastPlayedSwapTimestamp = alertTime;
-                lastHandledSwapTime = alertTime;
+                const now = Date.now();
+                lastPlayedSwapTimestamp = now;
+                lastHandledSwapTime = now;
 
                 triggerGlobalTickerAlert(null, 'SWAP');
+                triggerHeaderAlertPulse();
                 playSwapAudioProfile();
 
                 if (currentUser) {
                     updateDoc(sessionDocRef, {
-                        swapAlert: { active: true, timestamp: alertTime }
+                        swapAlert: { active: true, timestamp: now }
                     }).catch(() => {});
                 }
             });
@@ -2504,7 +2484,9 @@
 
         function playSwapAudioProfile() {
             if (!audioEnabled) return;
-            playBeep(750, 0.2);
+            playBeep(784, 0.15);
+            setTimeout(() => playBeep(1046, 0.25), 160);
+
             if ('speechSynthesis' in window) {
                 window.speechSynthesis.cancel();
                 const msg = new SpeechSynthesisUtterance("Castle Swap!");
@@ -2514,20 +2496,16 @@
             }
         }
 
-        function renderExpelOverlay(active) {
-            if (!active) return;
-            triggerGlobalTickerAlert(null, 'EXPEL');
-
-            if (audioEnabled) {
-                playBeep(1200, 0.3);
-                if ('speechSynthesis' in window) {
-                    window.speechSynthesis.cancel();
-                    const msg = new SpeechSynthesisUtterance("Expel all troops!");
-                    msg.lang = currentLang === 'auto' ? (navigator.language || 'en-US') : currentLang;
-                    msg.rate = 1.25;
-                    window.speechSynthesis.speak(msg);
-                }
+        function playTeamAudioProfile(teamKey, action = "CALL") {
+            if (!audioEnabled) return;
+            const teamNum = teamKey === 'team1' ? 1 : teamKey === 'team2' ? 2 : 3;
+            if (action === "CANCEL") {
+                playBeep(440, 0.15);
+                setTimeout(() => playBeep(330, 0.25), 150);
+            } else {
+                playBeep(880, 0.22);
             }
+            speakCallout(teamNum, action);
         }
 
         function speakCallout(teamNum, action = "CALL") {
@@ -3628,6 +3606,7 @@
             }
         }, 100);
 
+        initPiPCanvasStream();
         updateRoomHeaderUI();
         updateCommanderSessionUI();
         syncCustomTimerInputsDisplay();
